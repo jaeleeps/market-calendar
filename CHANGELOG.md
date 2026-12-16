@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **2025-01-09, the national day of mourning for Jimmy Carter**, was an
+  ordinary session everywhere. NYSE, IEX, the CBOE markets, ICE, and CME
+  trade dates, equity and bond now close; CME agriculture closes at 12:15
+  and SIFMA US at 14:00. The CME Globex calendars keep a normal session, as
+  upstream does.
+- **IEX** missed the NYSE half-days it observes — every July 3 and
+  Christmas Eve 13:00 close since 2014 — and the 2018 day of mourning for
+  George H.W. Bush. It now derives from NYSE, as it does upstream.
+- **SIFMA US** traded through every close recommended at short notice: the
+  September 2001 closes and 14:00 sessions, the days of mourning for Reagan,
+  Ford and George H.W. Bush, and Hurricane Sandy.
+- **CME agriculture** traded through the days of mourning for George H.W.
+  Bush and Jimmy Carter, rather than closing as this calendar had it.
+
+`NYSE#name` is now typed `string` rather than the literal `'NYSE'`, so that
+IEX can extend it.
+
 ## 1.1.1
 
 Package metadata only; the library is unchanged from 1.1.0.
