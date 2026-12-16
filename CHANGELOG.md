@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Changed
+
+- **Luxon and `@types/luxon` are peer dependencies** (`>=2.0.0 <4`) rather
+  than dependencies pinned to `^3.7`, so the app's own copy is used. An app
+  on Luxon 2 had a second copy installed, whose `DateTime` would not type
+  against its own. `@types/luxon` is optional. npm 7 and later install
+  Luxon if it is missing; **with Yarn 1, or pnpm without
+  `auto-install-peers`, add `luxon` to the app's dependencies.**
+- The declarations name `DateTime` plainly rather than the
+  `DateTime<true>` that newer Luxon types infer, so they compile against
+  `@types/luxon` 2.
+
 ### Added
 
 - **NSE** has its own closures, hours by era from 1996, the Diwali Muhurat
