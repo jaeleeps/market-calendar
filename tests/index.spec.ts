@@ -2267,6 +2267,22 @@ test.group('SIFMA calendars', () => {
     )
   })
 
+  test('the US desk follows the unscheduled recommendations', ({ assert }) => {
+    const close = (date: string) => {
+      const [day] = getCalendar('SIFMA_US').schedule(date, date)
+      return day ? day.market_close.toFormat('HH:mm') : 'closed'
+    }
+    assert.equal(close('2001-09-11'), 'closed')
+    assert.equal(close('2001-09-13'), '14:00')
+    assert.equal(close('2001-09-20'), '17:30') // no recommendation from here
+    assert.equal(close('2004-06-11'), 'closed') // Reagan
+    assert.equal(close('2007-01-02'), '14:00') // Ford
+    assert.equal(close('2012-10-29'), '12:00') // Sandy, then closed
+    assert.equal(close('2012-10-30'), 'closed')
+    assert.equal(close('2018-12-05'), 'closed') // George H.W. Bush
+    assert.equal(close('2025-01-09'), '14:00') // Carter
+  })
+
   test('the US desk stops closing for Good Friday after 2020', ({ assert }) => {
     // SIFMA decides year by year from 2021, so no rule covers it.
     assert.include(holidays('SIFMA_US', 2020), '2020-04-10')

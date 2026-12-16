@@ -247,6 +247,36 @@ export const ChristmasEveThursday2pmEarlyClose = new Holiday({
   daysOfWeek: [Weekday.THURSDAY],
 })
 
+/**
+ * Unscheduled US full closes recommended by the Bond Market Association or
+ * SIFMA: the September 11 attacks, the day of mourning for Ronald Reagan,
+ * Hurricane Sandy and the day of mourning for George H.W. Bush.
+ */
+export const USUnscheduledFullCloseAdhoc = dates([
+  '2001-09-11',
+  '2001-09-12',
+  '2004-06-11',
+  '2012-10-30',
+  '2018-12-05',
+])
+
+/** Unscheduled US 12:00 closes: the first day of Hurricane Sandy. */
+export const USUnscheduled12pmEarlyCloseAdhoc = dates(['2012-10-29'])
+
+/**
+ * Unscheduled US 14:00 closes: the shortened sessions after the September 11
+ * attacks, and the days of mourning for Gerald Ford and Jimmy Carter.
+ */
+export const USUnscheduled2pmEarlyCloseAdhoc = dates([
+  '2001-09-13',
+  '2001-09-14',
+  '2001-09-17',
+  '2001-09-18',
+  '2001-09-19',
+  '2007-01-02',
+  '2025-01-09',
+])
+
 export const UKNewYearsDay = new Holiday({
   name: 'New Years Day',
   month: 1,
