@@ -19,19 +19,23 @@ const dates = (iso: string[]): DateTime[] =>
   iso.map((d) => DateTime.fromISO(d, { zone: 'utc' }))
 
 /** AscensionDays. */
-export const AscensionDays = dates(['2019-04-30', '2019-05-01', '2019-05-02'])
+export const AscensionDays: DateTime[] = dates([
+  '2019-04-30',
+  '2019-05-01',
+  '2019-05-02',
+])
 
 /** MarriageDays. */
-export const MarriageDays = dates(['1959-04-10', '1993-06-09'])
+export const MarriageDays: DateTime[] = dates(['1959-04-10', '1993-06-09'])
 
 /** FuneralShowa. */
-export const FuneralShowa = dates(['1989-02-24'])
+export const FuneralShowa: DateTime[] = dates(['1989-02-24'])
 
 /** EnthronementDays. */
-export const EnthronementDays = dates(['1990-11-12', '2019-10-22'])
+export const EnthronementDays: DateTime[] = dates(['1990-11-12', '2019-10-22'])
 
 /** NoN225IndexPrices. */
-export const NoN225IndexPrices = dates([
+export const NoN225IndexPrices: DateTime[] = dates([
   '1951-02-15',
   '1953-02-09',
   '1954-10-26',
@@ -39,7 +43,7 @@ export const NoN225IndexPrices = dates([
 ])
 
 /** EquityTradingSystemFailure. */
-export const EquityTradingSystemFailure = dates(['2020-10-01'])
+export const EquityTradingSystemFailure: DateTime[] = dates(['2020-10-01'])
 
 export const JapanNewYearsDay2 = new Holiday({
   name: "New Year's Day",

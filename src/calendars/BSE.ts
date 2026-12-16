@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
 import { Dated } from '../utils/dated.js'
@@ -26,7 +27,7 @@ export class BSE extends MarketCalendar {
   readonly tz = 'Asia/Kolkata'
 
   override regularMarketTimes = indianHours()
-  override adhocHolidays = BSEClosedDay
+  override adhocHolidays: DateTime[] = BSEClosedDay
 }
 
 export { NSE } from './NSE.js'

@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
@@ -37,7 +38,7 @@ export class ASX extends MarketCalendar {
     oz.OZBoxingDay,
   ])
 
-  override adhocHolidays = [...oz.OZUniqueCloses]
+  override adhocHolidays: DateTime[] = [...oz.OZUniqueCloses]
 
   override specialTimes = {
     market_close: [

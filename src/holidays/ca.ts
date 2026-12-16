@@ -90,6 +90,7 @@ export const ChristmasEveEarlyClose2010Onwards = new Holiday({
 })
 
 /** The exchange shut for two days after the attacks of 11 September 2001. */
-export const September11Closings2001 = ['2001-09-11', '2001-09-12'].map((d) =>
-  DateTime.fromISO(d, { zone: 'utc' }),
-)
+export const September11Closings2001: DateTime[] = [
+  '2001-09-11',
+  '2001-09-12',
+].map((d) => DateTime.fromISO(d, { zone: 'utc' }))

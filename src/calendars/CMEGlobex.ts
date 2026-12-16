@@ -323,7 +323,7 @@ export class CMEGlobexEnergyAndMetals extends MarketCalendar {
     gx.ChristmasCME,
   ])
 
-  override adhocHolidays = MOURNING_CLOSURES
+  override adhocHolidays: DateTime[] = MOURNING_CLOSURES
 
   override specialTimes: Closes = {
     market_close: [
@@ -459,7 +459,7 @@ export class CMEGlobexLivestock extends MarketCalendar {
   ])
 
   override regularHolidays = AGRICULTURE_HOLIDAYS
-  override adhocHolidays = MOURNING_CLOSURES
+  override adhocHolidays: DateTime[] = MOURNING_CLOSURES
 
   override specialTimes: Closes = {
     market_close: [

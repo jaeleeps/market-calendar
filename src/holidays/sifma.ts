@@ -26,10 +26,10 @@ const dates = (iso: string[]): DateTime[] =>
   iso.map((d) => DateTime.fromISO(d, { zone: 'utc' }))
 
 /** UKSpringBankAdHoc. */
-export const UKSpringBankAdHoc = dates(['2022-06-02'])
+export const UKSpringBankAdHoc: DateTime[] = dates(['2022-06-02'])
 
 /** UKPlatinumJubilee2022. */
-export const UKPlatinumJubilee2022 = dates(['2022-06-03'])
+export const UKPlatinumJubilee2022: DateTime[] = dates(['2022-06-03'])
 
 export const USNewYearsDay = new Holiday({
   name: 'New Years Day US',
@@ -94,14 +94,14 @@ export const USPresidentsDay = new Holiday({
  * day. From SIFMA's 1996-2019 holiday recommendations and its March 2015
  * press release.
  */
-export const GoodFriday12pmEarlyCloseAdhoc = dates([
+export const GoodFriday12pmEarlyCloseAdhoc: DateTime[] = dates([
   '1999-04-02',
   '2010-04-02',
   '2012-04-06',
   '2015-04-03',
 ])
-export const GoodFriday11amEarlyCloseAdhoc = dates(['2007-04-06'])
-export const DayBeforeGoodFridayNoEarlyCloseAdhoc = dates([
+export const GoodFriday11amEarlyCloseAdhoc: DateTime[] = dates(['2007-04-06'])
+export const DayBeforeGoodFridayNoEarlyCloseAdhoc: DateTime[] = dates([
   '1996-04-04',
   '2007-04-05',
   '2010-04-01',
@@ -314,7 +314,7 @@ export const ChristmasEveThursday2pmEarlyClose = new Holiday({
  * SIFMA: the September 11 attacks, the day of mourning for Ronald Reagan,
  * Hurricane Sandy and the day of mourning for George H.W. Bush.
  */
-export const USUnscheduledFullCloseAdhoc = dates([
+export const USUnscheduledFullCloseAdhoc: DateTime[] = dates([
   '2001-09-11',
   '2001-09-12',
   '2004-06-11',
@@ -323,13 +323,15 @@ export const USUnscheduledFullCloseAdhoc = dates([
 ])
 
 /** Unscheduled US 12:00 closes: the first day of Hurricane Sandy. */
-export const USUnscheduled12pmEarlyCloseAdhoc = dates(['2012-10-29'])
+export const USUnscheduled12pmEarlyCloseAdhoc: DateTime[] = dates([
+  '2012-10-29',
+])
 
 /**
  * Unscheduled US 14:00 closes: the shortened sessions after the September 11
  * attacks, and the days of mourning for Gerald Ford and Jimmy Carter.
  */
-export const USUnscheduled2pmEarlyCloseAdhoc = dates([
+export const USUnscheduled2pmEarlyCloseAdhoc: DateTime[] = dates([
   '2001-09-13',
   '2001-09-14',
   '2001-09-17',

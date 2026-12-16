@@ -98,7 +98,7 @@ export const OZNewYearsEveFrom2022 = new Holiday({
 })
 
 /** One-off closures no rule describes. */
-export const OZUniqueCloses = [
+export const OZUniqueCloses: DateTime[] = [
   '1999-12-31', // Y2K, declared a non-trading day in July 1999
   '2010-04-26', // ANZAC Day fell on a Sunday
   '2011-04-26', // ANZAC Day fell on Easter Monday

@@ -280,8 +280,8 @@ export const BattleOfGettysburg = new Holiday({
 })
 
 // The following holidays are non-pattern, ad-hoc full-day closings.
-export const November29BacklogRelief = [DateTime.utc(1929, 11, 29)]
-export const March33BankHoliday = [
+export const November29BacklogRelief: DateTime[] = [DateTime.utc(1929, 11, 29)]
+export const March33BankHoliday: DateTime[] = [
   DateTime.utc(1933, 3, 6),
   DateTime.utc(1933, 3, 7),
   DateTime.utc(1933, 3, 8),
@@ -290,18 +290,18 @@ export const March33BankHoliday = [
   DateTime.utc(1933, 3, 13),
   DateTime.utc(1933, 3, 14),
 ]
-export const August45VictoryOverJapan = [
+export const August45VictoryOverJapan: DateTime[] = [
   DateTime.utc(1945, 8, 15),
   DateTime.utc(1945, 8, 16),
 ]
-export const ChristmasEvesAdhoc = [
+export const ChristmasEvesAdhoc: DateTime[] = [
   DateTime.utc(1945, 12, 24),
   DateTime.utc(1956, 12, 24),
 ]
-export const DayAfterChristmasAdhoc = [DateTime.utc(1958, 12, 26)]
-export const DayBeforeDecorationAdhoc = [DateTime.utc(1961, 5, 29)]
-export const LincolnsBirthDayAdhoc = [DateTime.utc(1968, 2, 12)]
-export const PaperworkCrisis68 = [
+export const DayAfterChristmasAdhoc: DateTime[] = [DateTime.utc(1958, 12, 26)]
+export const DayBeforeDecorationAdhoc: DateTime[] = [DateTime.utc(1961, 5, 29)]
+export const LincolnsBirthDayAdhoc: DateTime[] = [DateTime.utc(1968, 2, 12)]
+export const PaperworkCrisis68: DateTime[] = [
   '1968-06-12',
   '1968-06-19',
   '1968-06-26',
@@ -328,18 +328,20 @@ export const PaperworkCrisis68 = [
   '1968-12-18',
   '1968-12-25',
 ].map((d) => DateTime.fromISO(d, { zone: 'utc' }))
-export const DayAfterIndependenceDayAdhoc = [DateTime.utc(1968, 7, 5)]
-export const WeatherSnowClosing = [DateTime.utc(1969, 2, 10)]
-export const FirstLunarLandingClosing = [DateTime.utc(1969, 7, 21)]
-export const NewYorkCityBlackout77 = [DateTime.utc(1977, 7, 14)]
-export const September11Closings = [
+export const DayAfterIndependenceDayAdhoc: DateTime[] = [
+  DateTime.utc(1968, 7, 5),
+]
+export const WeatherSnowClosing: DateTime[] = [DateTime.utc(1969, 2, 10)]
+export const FirstLunarLandingClosing: DateTime[] = [DateTime.utc(1969, 7, 21)]
+export const NewYorkCityBlackout77: DateTime[] = [DateTime.utc(1977, 7, 14)]
+export const September11Closings: DateTime[] = [
   DateTime.utc(2001, 9, 11),
   DateTime.utc(2001, 9, 12),
   DateTime.utc(2001, 9, 13),
   DateTime.utc(2001, 9, 14),
 ]
-export const HurricaneGloriaClosings = [DateTime.utc(1985, 9, 27)]
-export const HurricaneSandyClosings = [
+export const HurricaneGloriaClosings: DateTime[] = [DateTime.utc(1985, 9, 27)]
+export const HurricaneSandyClosings: DateTime[] = [
   DateTime.utc(2012, 10, 29),
   DateTime.utc(2012, 10, 30),
 ]
@@ -355,7 +357,7 @@ export const HurricaneSandyClosings = [
 // - President Gerald R. Ford - Jan 2, 2007
 // - President George H.W. Bush - Dec 5, 2018
 // - President Jimmy Carter - Jan 9, 2025
-export const USNationalDaysofMourning = [
+export const USNationalDaysofMourning: DateTime[] = [
   '1963-11-25',
   '1968-04-09',
   '1969-03-31',

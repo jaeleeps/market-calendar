@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
@@ -32,5 +33,5 @@ export class SSE extends MarketCalendar {
   ])
 
   override regularHolidays = new HolidayCalendar(SSEForwardHolidays)
-  override adhocHolidays = SSEClosedDay
+  override adhocHolidays: DateTime[] = SSEClosedDay
 }

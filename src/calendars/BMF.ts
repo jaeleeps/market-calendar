@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
@@ -45,7 +46,7 @@ export class BMF extends MarketCalendar {
     br.AnoNovoDomingo,
   ])
 
-  override adhocHolidays = [
+  override adhocHolidays: DateTime[] = [
     br.CopaDoMundo2014,
     br.Constitucionalista2021,
     br.ConscienciaNegra2021,

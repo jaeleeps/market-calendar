@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
@@ -44,7 +45,7 @@ export class LSE extends MarketCalendar {
     uk.WeekendBoxingDay,
   ])
 
-  override adhocHolidays = [...uk.UniqueCloses]
+  override adhocHolidays: DateTime[] = [...uk.UniqueCloses]
 
   override specialTimes = {
     market_close: [

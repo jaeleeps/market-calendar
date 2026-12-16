@@ -133,7 +133,7 @@ export class NYSE extends MarketCalendar {
     us.BattleOfGettysburg,
   ])
 
-  override adhocHolidays = [
+  override adhocHolidays: DateTime[] = [
     ...us.November29BacklogRelief,
     ...us.March33BankHoliday,
     ...us.August45VictoryOverJapan,

@@ -154,7 +154,7 @@ export const SextaPaixao = GoodFriday
  * The opening match of the 2014 World Cup, a São Paulo municipal holiday on
  * which the exchange held no equities or derivatives trading.
  */
-export const CopaDoMundo2014 = DateTime.utc(2014, 6, 12)
+export const CopaDoMundo2014: DateTime = DateTime.utc(2014, 6, 12)
 
-export const Constitucionalista2021 = DateTime.utc(2021, 7, 9)
-export const ConscienciaNegra2021 = DateTime.utc(2021, 11, 20)
+export const Constitucionalista2021: DateTime = DateTime.utc(2021, 7, 9)
+export const ConscienciaNegra2021: DateTime = DateTime.utc(2021, 11, 20)

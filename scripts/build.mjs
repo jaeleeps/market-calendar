@@ -2,7 +2,7 @@
 // module type so Node reads the .js files in it correctly. Bundlers take
 // `sideEffects` from the nearest package.json, so the marker repeats it.
 import { execFileSync } from 'node:child_process'
-import { rmSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 const tsc = (project) =>
   execFileSync('npx', ['tsc', '-p', project], { stdio: 'inherit' })
@@ -17,3 +17,18 @@ const mark = (dir, type) =>
   )
 mark('cjs', 'commonjs')
 mark('esm', 'module')
+
+// Luxon is a peer dependency from 2.0, whose types have no DateTime<Valid>
+// generic. A declaration that inferred one would not compile for those apps,
+// so every DateTime the package declares must be written out plainly.
+const generic = readdirSync('dist', { recursive: true })
+  .filter((file) => file.endsWith('.d.ts'))
+  .filter((file) => readFileSync(`dist/${file}`, 'utf8').includes('DateTime<'))
+if (generic.length > 0) {
+  console.error(
+    'These declarations name DateTime<...>, which @types/luxon 2 lacks;',
+    'annotate the source as DateTime:\n ',
+    generic.join('\n  '),
+  )
+  process.exit(1)
+}

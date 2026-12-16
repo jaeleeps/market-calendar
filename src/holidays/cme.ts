@@ -110,7 +110,7 @@ export const USIndependenceDayBefore2022PreviousDay = new Holiday({
 })
 
 /** Good Fridays the bond markets closed for. */
-export const BondsGoodFridayClosed = dates([
+export const BondsGoodFridayClosed: DateTime[] = dates([
   '1970-03-27',
   '1971-04-09',
   '1972-03-31',
@@ -215,7 +215,7 @@ export const BondsGoodFridayClosed = dates([
 ])
 
 /** Good Fridays the bond markets traded, closing at 10:00. */
-export const BondsGoodFridayOpen = dates([
+export const BondsGoodFridayOpen: DateTime[] = dates([
   '1980-04-04',
   '1983-04-01',
   '1985-04-05',
