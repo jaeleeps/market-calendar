@@ -2369,6 +2369,10 @@ test.group('BMF and TASE calendars', () => {
     assert.notInclude(holidays('B3', 2024), '2024-07-09')
   })
 
+  test('BMF closed for the 2014 World Cup opener', ({ assert }) => {
+    assert.include(holidays('B3', 2014), '2014-06-12')
+  })
+
   test('BMF moves Carnival with Easter', ({ assert }) => {
     // Carnival is 48 and 47 days before Easter, so it tracks it.
     assert.include(holidays('B3', 2023), '2023-02-20')

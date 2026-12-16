@@ -45,5 +45,9 @@ export class BMF extends MarketCalendar {
     br.AnoNovoDomingo,
   ])
 
-  override adhocHolidays = [br.Constitucionalista2021, br.ConscienciaNegra2021]
+  override adhocHolidays = [
+    br.CopaDoMundo2014,
+    br.Constitucionalista2021,
+    br.ConscienciaNegra2021,
+  ]
 }
