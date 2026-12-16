@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- **NSE** has its own closures, hours by era from 1996, the Diwali Muhurat
+  sessions, and the 2021-02-24 telecom halt, where it had shared BSE's
+  closures and today's hours. It differs from BSE on Diwali, which NSE
+  keeps open for its evening session.
+
 ### Fixed
 
 - **2025-01-09, the national day of mourning for Jimmy Carter**, was an
