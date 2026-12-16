@@ -479,7 +479,9 @@ export class CMEGlobexLivestock extends MarketCalendar {
  * CME Globex grains and oilseeds futures.
  *
  * These break in the morning, between the overnight session that opens at
- * 19:00 the evening before and the day session.
+ * 19:00 the evening before and the day session. Unlike livestock they close
+ * for Juneteenth, and from 2015 they close at 12:05 on the Friday after
+ * Thanksgiving and on Christmas Eve.
  */
 export class CMEGlobexGrains extends MarketCalendar {
   static override aliases = ['CMEGlobex_Grains', 'CMEGlobex_Oilseeds']
@@ -494,5 +496,17 @@ export class CMEGlobexGrains extends MarketCalendar {
     ['market_close', [{ from: null, value: [13, 20] }]],
   ])
 
-  override regularHolidays = AGRICULTURE_HOLIDAYS
+  override regularHolidays = new HolidayCalendar([
+    ...AGRICULTURE_HOLIDAYS.rules,
+    us.USJuneteenthAfter2022,
+  ])
+
+  override specialTimes: Closes = {
+    market_close: [
+      closesAt(
+        [12, 5],
+        [gx.FridayAfterThanksgivingFrom2015, gx.ChristmasEveFrom2015],
+      ),
+    ],
+  }
 }

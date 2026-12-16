@@ -2229,6 +2229,7 @@ test.group('CME Globex products', () => {
     assert.equal(day('CMEGlobex_FX', '2023-11-24'), 'Thu 23 17:00-12:15')
     assert.equal(day('CMEGlobex_FX', '2024-11-29'), 'Thu 28 17:00-13:45')
     assert.equal(day('CMEGlobex_Livestock', '2024-11-29'), 'Fri 29 08:30-12:05')
+    assert.match(day('CMEGlobex_Grains', '2024-11-29'), /^Thu 28 19:00-12:05/)
   })
 
   test('closes FX and crypto later on Christmas Eve from 2024', ({
@@ -2254,6 +2255,11 @@ test.group('CME Globex products', () => {
     assert.match(day('CMEGlobex_Energy', '2022-09-05'), /-13:30$/)
     assert.match(day('CMEGlobex_FX', '2026-07-03'), /-12:00$/)
     assert.match(day('CME Globex Crypto', '2025-07-04'), /-12:00$/)
+  })
+
+  test('closes grains for Juneteenth, unlike livestock', ({ assert }) => {
+    assert.equal(day('CMEGlobex_Grains', '2024-06-19'), 'closed')
+    assert.equal(day('CMEGlobex_Livestock', '2024-06-19'), 'Wed 19 08:30-13:05')
   })
 
   test('gives the agricultural products their own hours', ({ assert }) => {
