@@ -1528,12 +1528,12 @@ test.group('CME calendars', () => {
     // Monday's trade date opens on the Sunday.
     assert.equal(
       row(equity, '2024-06-03'),
-      'Sun 02 17:00 to 16:00 break=15:15-15:30',
+      'Sun 02 17:00 to 16:00 break=15:15-15:15',
     )
     assert.equal(equity.openOffset, -1)
   })
 
-  test('follows the equity session through its three eras', ({ assert }) => {
+  test('follows the equity session through its four eras', ({ assert }) => {
     assert.equal(
       row(equity, '2004-06-02'),
       'Tue 01 17:00 to 16:00 break=15:15-15:30',
@@ -1545,8 +1545,13 @@ test.group('CME calendars', () => {
       'Sun 01 15:30 to 15:15 break=15:15-15:15',
     )
     assert.equal(
-      row(equity, '2024-06-03'),
-      'Sun 02 17:00 to 16:00 break=15:15-15:30',
+      row(equity, '2021-06-25'),
+      'Thu 24 17:00 to 16:00 break=15:15-15:30',
+    )
+    // The pause ended on 2021-06-28: a zero-length break from then.
+    assert.equal(
+      row(equity, '2021-06-28'),
+      'Sun 27 17:00 to 16:00 break=15:15-15:15',
     )
   })
 
