@@ -2607,8 +2607,29 @@ test.group('SSE calendar', () => {
     assert.include(y2025, '2025-10-08') // and National Day into October
   })
 
+  test('follows the published 2027 arrangement', ({ assert }) => {
+    assert.deepEqual(
+      sse.validDays('2027-02-01', '2027-02-19').map((d) => d.toISODate()),
+      [
+        '2027-02-01',
+        '2027-02-02',
+        '2027-02-03',
+        '2027-02-04',
+        // Spring Festival, 5 to 12 February
+        '2027-02-15',
+        '2027-02-16',
+        '2027-02-17',
+        '2027-02-18',
+        '2027-02-19',
+      ],
+    )
+    // Mid-Autumn is listed, not guessed: 15 September in 2027.
+    assert.include(holidays(2027), '2027-09-15')
+    assert.lengthOf(holidays(2027), 18)
+  })
+
   test('falls back on the guessed rules past the list', ({ assert }) => {
-    // The published arrangement runs out in 2026, so 2028 comes from rules.
+    // The published arrangement runs out in 2027, so 2028 comes from rules.
     const y2028 = holidays(2028)
     assert.isAbove(y2028.length, 20)
     assert.include(y2028, '2028-10-01') // National Day, a fixed date
