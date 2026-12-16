@@ -2552,6 +2552,17 @@ test.group('the last CME calendars', () => {
     )
   })
 
+  test('CME_Agriculture trades through the recent days of mourning', ({
+    assert,
+  }) => {
+    const ag = getCalendar('CME_Agriculture')
+    assert.lengthOf(ag.schedule('2018-12-05', '2018-12-05'), 1)
+    const [carter] = ag.schedule('2025-01-09', '2025-01-09')
+    assert.equal(carter.market_close.toFormat('HH:mm'), '12:15')
+    // The older days of mourning still close it.
+    assert.lengthOf(ag.schedule('2007-01-02', '2007-01-02'), 0)
+  })
+
   test('resolves the aliases that were missing', ({ assert }) => {
     // NYSE serves the US equity indices; the energy calendar answers to
     // every product ticker it covers.
