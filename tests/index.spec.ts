@@ -2491,6 +2491,18 @@ test.group('HKEX calendar', () => {
     assert.include(holidays(2021), '2021-10-13')
   })
 
+  test('keeps the hours of each era', ({ assert }) => {
+    const hours = (date: string) => {
+      const [d] = hkex.schedule(date, date)
+      return [d.market_open, d.break_start, d.break_end, d.market_close]
+        .map((t) => t.toFormat('HH:mm'))
+        .join(' ')
+    }
+    assert.equal(hours('2011-03-04'), '10:00 12:30 14:30 16:00')
+    assert.equal(hours('2011-03-07'), '09:30 12:00 13:30 16:00')
+    assert.equal(hours('2012-03-05'), '09:30 12:00 13:00 16:00')
+  })
+
   test('closes at noon on the eves of the New Year', ({ assert }) => {
     const year = hkex.schedule('2024-01-01', '2024-12-31')
     assert.deepEqual(
