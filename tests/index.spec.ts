@@ -2380,6 +2380,16 @@ test.group('BMF and TASE calendars', () => {
     assert.lengthOf(y2024, 19)
   })
 
+  test('TASE closes for election days, not Shushan Purim', ({ assert }) => {
+    assert.include(holidays('TASE', 2021), '2021-03-23') // Knesset election
+    // The 2023 municipal elections were postponed to February 2024.
+    assert.notInclude(holidays('TASE', 2023), '2023-10-31')
+    assert.include(holidays('TASE', 2024), '2024-02-27')
+    // Purim closes the exchange; Shushan Purim, the day after, does not.
+    assert.include(holidays('TASE', 2024), '2024-03-24')
+    assert.notInclude(holidays('TASE', 2024), '2024-03-25')
+  })
+
   test('resolves the aliases', ({ assert }) => {
     assert.equal(getCalendar('BVMF').name, 'BMF')
     assert.equal(getCalendar('xtae').name, 'TASE')
