@@ -13,7 +13,8 @@ const indianHours = () =>
  * Bombay Stock Exchange.
  *
  * India's holidays follow several calendars at once, so they are listed
- * rather than derived.
+ * rather than derived. The National Stock Exchange keeps its own list and
+ * hours, in `NSE`.
  */
 export class BSE extends MarketCalendar {
   static override aliases = ['BSE', 'XBOM']
@@ -28,16 +29,4 @@ export class BSE extends MarketCalendar {
   override adhocHolidays = BSEClosedDay
 }
 
-/** National Stock Exchange of India, which keeps the same days and hours. */
-export class NSE extends MarketCalendar {
-  static override aliases = ['NSE', 'XNSE']
-
-  readonly name = 'NSE'
-  override get fullName(): string {
-    return 'National Stock Exchange of India'
-  }
-  readonly tz = 'Asia/Kolkata'
-
-  override regularMarketTimes = indianHours()
-  override adhocHolidays = BSEClosedDay
-}
+export { NSE } from './NSE'
