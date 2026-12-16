@@ -61,21 +61,46 @@ export const OZBoxingDay = new Holiday({
   observance: nextMondayOrTuesday,
 })
 
-/** Christmas Eve, brought back to the Friday when it falls at a weekend. */
-export const OZChristmasEve = new Holiday({
+/**
+ * Christmas Eve, brought back to the Friday when it falls at a weekend. From
+ * 2022 a weekend Christmas Eve has no early close: ASX traded a full day on
+ * the Fridays before in 2022 and 2023.
+ */
+export const OZChristmasEveBefore2022 = new Holiday({
   name: 'Christmas Eve',
   month: 12,
   day: 24,
+  endDate: DateTime.utc(2021, 12, 31),
   observance: previousFriday,
+})
+
+export const OZChristmasEveFrom2022 = new Holiday({
+  name: 'Christmas Eve',
+  month: 12,
+  day: 24,
+  startDate: DateTime.utc(2022, 1, 1),
 })
 
 /** New Year's Eve, likewise. */
-export const OZNewYearsEve = new Holiday({
+export const OZNewYearsEveBefore2022 = new Holiday({
   name: "New Year's Eve",
   month: 12,
   day: 31,
+  endDate: DateTime.utc(2021, 12, 31),
   observance: previousFriday,
 })
 
-/** The national day of mourning for Queen Elizabeth II. */
-export const OZUniqueCloses = [DateTime.fromISO('2022-09-22', { zone: 'utc' })]
+export const OZNewYearsEveFrom2022 = new Holiday({
+  name: "New Year's Eve",
+  month: 12,
+  day: 31,
+  startDate: DateTime.utc(2022, 1, 1),
+})
+
+/** One-off closures no rule describes. */
+export const OZUniqueCloses = [
+  '1999-12-31', // Y2K, declared a non-trading day in July 1999
+  '2010-04-26', // ANZAC Day fell on a Sunday
+  '2011-04-26', // ANZAC Day fell on Easter Monday
+  '2022-09-22', // the national day of mourning for Queen Elizabeth II
+].map((d) => DateTime.fromISO(d, { zone: 'utc' }))

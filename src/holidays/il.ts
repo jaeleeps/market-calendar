@@ -5,7 +5,7 @@ import { DateTime } from 'luxon'
  *
  * Israel keeps a lunar calendar, so its holidays cannot be stated as rules
  * against a Gregorian date: the reference implementation lists them, and so
- * does this. The list runs to the end of 2025.
+ * does this. The list runs to the end of 2027.
  */
 export const TASEClosedDay: DateTime[] = [
   '2019-03-21',
@@ -41,6 +41,7 @@ export const TASEClosedDay: DateTime[] = [
   '2020-09-27',
   '2020-09-28',
   '2021-02-26',
+  '2021-03-23', // Knesset election
   '2021-03-28',
   '2021-04-02',
   '2021-04-14',
@@ -62,6 +63,7 @@ export const TASEClosedDay: DateTime[] = [
   '2022-04-15',
   '2022-04-21',
   '2022-04-22',
+  '2022-05-04', // Memorial Day
   '2022-05-05',
   '2022-06-05',
   '2022-08-07',
@@ -76,7 +78,6 @@ export const TASEClosedDay: DateTime[] = [
   '2022-10-17',
   '2022-11-01',
   '2023-03-07',
-  '2023-03-08',
   '2023-04-05',
   '2023-04-06',
   '2023-04-11',
@@ -92,9 +93,9 @@ export const TASEClosedDay: DateTime[] = [
   '2023-09-25',
   '2023-09-29',
   '2023-10-06',
-  '2023-10-31',
+  // The municipal elections set for 2023-10-31 were postponed to this day
+  '2024-02-27',
   '2024-03-24',
-  '2024-03-25',
   '2024-04-22',
   '2024-04-23',
   '2024-04-28',
@@ -129,4 +130,36 @@ export const TASEClosedDay: DateTime[] = [
   '2025-10-07',
   '2025-10-13',
   '2025-10-14',
+  // From 2026 the week runs Monday to Friday, so Friday holidays appear
+  '2026-03-03',
+  '2026-04-01',
+  '2026-04-02',
+  '2026-04-07',
+  '2026-04-08',
+  '2026-04-21',
+  '2026-04-22',
+  '2026-05-21',
+  '2026-05-22',
+  '2026-07-23',
+  '2026-09-11',
+  '2026-09-18',
+  '2026-09-21',
+  '2026-09-25',
+  '2026-10-02',
+  '2026-10-27',
+  '2027-03-23',
+  '2027-04-21',
+  '2027-04-22',
+  '2027-04-27',
+  '2027-04-28',
+  '2027-05-11',
+  '2027-05-12',
+  '2027-06-10',
+  '2027-06-11',
+  '2027-08-12',
+  '2027-10-01',
+  '2027-10-08',
+  '2027-10-11',
+  '2027-10-15',
+  '2027-10-22',
 ].map((d) => DateTime.fromISO(d, { zone: 'utc' }))

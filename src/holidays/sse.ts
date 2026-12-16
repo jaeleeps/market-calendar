@@ -13,7 +13,7 @@ import { dbf_mapping, maf_mapping, sf_mapping, tsd_mapping } from './cn'
  */
 
 /** The first year not covered by the published closure list. */
-const GUESSES_BEGIN = 2027
+const GUESSES_BEGIN = 2028
 
 /**
  * The second day of a holiday run, taken in lieu at the weekend before.

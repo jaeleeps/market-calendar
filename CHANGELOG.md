@@ -18,6 +18,39 @@
 - **CME agriculture** traded through the days of mourning for George H.W.
   Bush and Jimmy Carter, rather than closing as this calendar had it.
 
+- **CME Good Friday**: from 2023 CME trades a short session only when the
+  jobs report falls on Good Friday, and closes otherwise. 2024 and 2025
+  were closed, and were open here. CME equity and Globex equity, fixed
+  income, FX and crypto.
+- **CME equity** dropped its 15:15–15:30 pause on 2021-06-28; the break is
+  now zero-length from then.
+- **CME Globex** close times that changed from 2024: 13:45 on the Friday
+  after Thanksgiving for energy, metals, FX and crypto; 12:45 on Christmas
+  Eve for FX and crypto, and for energy and metals, which had no early close
+  that day; and noon rather than 13:30 for energy and metals on a holiday
+  that falls on, or is observed on, a Friday. Labor Day closed at noon for
+  energy and metals in every year rather than only before 2022.
+- **CME Globex grains** close for Juneteenth, and at 12:05 on the Friday
+  after Thanksgiving and on Christmas Eve from 2015.
+- **SIFMA US Good Friday** from 2021 follows SIFMA's rule: closed, and 14:00
+  the day before, unless the jobs report falls on it, when it closes at
+  12:00. Through 2020 the listed exceptions are honoured.
+- **TASE** moved to a Monday-to-Friday week on 2026-01-05, with Friday
+  sessions closing at 13:34; the calendar still traded Sundays. Its closures
+  now run to 2027, two election days are added, and three wrong dates
+  (Shushan Purim twice, and the postponed 2023 municipal elections) removed.
+- **HKEX** closes at noon on the eves of Christmas, the New Year and the
+  Lunar New Year; keeps its pre-2012 hours; and adds the 2020, 2021 and 2024
+  typhoon closures and the extra Easter days of 2021 and 2026.
+- **ASX** no longer moves a weekend eve's early close to the Friday from
+  2022, and adds closures in 1999, 2010 and 2011.
+- **SSE** has the published 2027 arrangement; the guessed rules now begin in
+  2028.
+- **BSE and NSE** add four closures, including the 2024 Ram Mandir ceremony
+  and the Maharashtra elections, and drop one that was a session.
+- **B3** closes for the 2014 World Cup opener.
+- **EUREX bonds** opened at 08:00 until 2018-12-10.
+
 `NYSE#name` is now typed `string` rather than the literal `'NYSE'`, so that
 IEX can extend it.
 

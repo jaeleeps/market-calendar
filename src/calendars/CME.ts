@@ -13,6 +13,8 @@ import * as cme from '../holidays/cme'
 /** CME shortened its equity session between these two dates. */
 const LEGACY_HOURS_START = '2005-09-12'
 const MODERN_HOURS_START = '2012-11-19'
+/** The first trade date without the 15:15-15:30 equity pause. */
+const MARKET_PAUSE_END = '2021-06-28'
 
 /** The holidays that close CME outright, shared by its products. */
 const CLOSED_ALL_DAY = [us.USNewYearsDay, us.Christmas]
@@ -68,7 +70,8 @@ export class CMETradeDate extends MarketCalendar {
  * The session opens the evening before its trade date and runs through the
  * following afternoon, with a short break either side of the settlement.
  * Both the open and the break moved twice: at the 2005 move to Globex and
- * again when the hours changed in 2012.
+ * again when the hours changed in 2012. The pause ended on 2021-06-28, and
+ * from then the break is zero-length at 15:15.
  */
 export class CMEEquity extends MarketCalendar {
   static override aliases = ['CME_Equity', 'CBOT_Equity']
@@ -92,6 +95,8 @@ export class CMEEquity extends MarketCalendar {
         { from: null, value: [15, 30] },
         { from: LEGACY_HOURS_START, value: [15, 15] },
         { from: MODERN_HOURS_START, value: [15, 30] },
+        // No pause from here: a zero-length break keeps the columns.
+        { from: MARKET_PAUSE_END, value: [15, 15] },
       ],
     ],
     [
@@ -108,6 +113,7 @@ export class CMEEquity extends MarketCalendar {
     ...CLOSED_ALL_DAY,
     cme.GoodFridayBefore2021NotEarlyClose,
     cme.GoodFriday2022,
+    cme.GoodFridayAfter2022NoJobsReport,
   ])
 
   override adhocHolidays = [...us.USNationalDaysofMourning]
@@ -120,7 +126,7 @@ export class CMEEquity extends MarketCalendar {
         time: [8, 15],
         calendar: new HolidayCalendar([
           ...cme.GoodFridayEarlyCloseYears,
-          cme.GoodFridayAfter2022,
+          cme.GoodFridayAfter2022JobsReport,
         ]),
       },
       {

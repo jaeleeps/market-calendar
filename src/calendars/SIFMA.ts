@@ -20,9 +20,10 @@ const UK_ADHOC = [...sifma.UKSpringBankAdHoc, ...sifma.UKPlatinumJubilee2022]
  * Unlike the equity calendars this keeps Columbus Day and Veterans Day, and
  * closes at 14:00 on the days either side of a holiday rather than 13:00.
  *
- * Good Friday is a full closure only through 2020. After that SIFMA decides
- * year by year, depending on whether employment figures are released, so the
- * reference implementation leaves it out and so does this.
+ * Good Friday closes outright, with a 14:00 close the day before, apart from
+ * a handful of years through 2020 that are listed. From 2021 SIFMA's rule
+ * turns on the jobs report: when it falls on Good Friday the market closes
+ * at 12:00 that day and trades the day before in full.
  *
  * The closes SIFMA or its predecessor recommended at short notice are listed
  * date by date: September 2001, the days of mourning, Hurricane Sandy.
@@ -48,7 +49,8 @@ export class SIFMAUS extends MarketCalendar {
     sifma.USNewYearsDay,
     sifma.MartinLutherKingJr,
     sifma.USPresidentsDay,
-    sifma.GoodFridayThru2020,
+    sifma.GoodFridayClosedThru2020,
+    sifma.GoodFridayClosedPost2020,
     sifma.USMemorialDay,
     sifma.USJuneteenthAfter2022,
     sifma.USIndependenceDay,
@@ -64,14 +66,23 @@ export class SIFMAUS extends MarketCalendar {
   override specialTimes = {
     market_close: [
       {
+        time: [11, 0] as TimeOfDay,
+        adhocDates: sifma.GoodFriday11amEarlyCloseAdhoc,
+      },
+      {
         time: [12, 0] as TimeOfDay,
-        adhocDates: sifma.USUnscheduled12pmEarlyCloseAdhoc,
+        calendar: new HolidayCalendar([sifma.GoodFriday12pmPost2020]),
+        adhocDates: [
+          ...sifma.GoodFriday12pmEarlyCloseAdhoc,
+          ...sifma.USUnscheduled12pmEarlyCloseAdhoc,
+        ],
       },
       {
         time: [14, 0] as TimeOfDay,
         adhocDates: sifma.USUnscheduled2pmEarlyCloseAdhoc,
         calendar: new HolidayCalendar([
-          sifma.DayBeforeGoodFriday2pmEarlyCloseThru2020,
+          sifma.DayBeforeGoodFriday2pmThru2020,
+          sifma.DayBeforeGoodFriday2pmPost2020,
           sifma.DayBeforeUSMemorialDay2pmEarlyClose,
           sifma.DayBeforeUSIndependenceDay2pmEarlyClose,
           sifma.ThursdayBeforeUSIndependenceDay2pmEarlyClose,

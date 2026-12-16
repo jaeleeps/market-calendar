@@ -9,9 +9,14 @@ import { EasterMonday } from '../holidays/uk'
 /**
  * Hong Kong Exchanges and Clearing.
  *
- * Breaks for lunch between noon and one. Most of its holidays follow the
+ * Breaks for lunch between noon and one. Until March 2011 it opened at 10:00
+ * and broke from 12:30 to 14:30; the lunch break then shortened in two steps,
+ * to 13:30 and in March 2012 to 13:00. Most of its holidays follow the
  * lunar calendar, and the Spring and Mid-Autumn festivals are each stated
  * three times over: the rules changed in 1983 and again in 2010.
+ *
+ * The eves of Christmas, the New Year and the Lunar New Year are half-days,
+ * closing at noon with no afternoon session.
  */
 export class HKEX extends MarketCalendar {
   static override aliases = ['HKEX', 'XHKG']
@@ -23,9 +28,28 @@ export class HKEX extends MarketCalendar {
   readonly tz = 'Asia/Hong_Kong'
 
   override regularMarketTimes = new ProtectedDict<Dated<TimeOfDay | null>[]>([
-    ['market_open', [{ from: null, value: [9, 30] }]],
-    ['break_start', [{ from: null, value: [12, 0] }]],
-    ['break_end', [{ from: null, value: [13, 0] }]],
+    [
+      'market_open',
+      [
+        { from: null, value: [10, 0] },
+        { from: '2011-03-07', value: [9, 30] },
+      ],
+    ],
+    [
+      'break_start',
+      [
+        { from: null, value: [12, 30] },
+        { from: '2011-03-07', value: [12, 0] },
+      ],
+    ],
+    [
+      'break_end',
+      [
+        { from: null, value: [14, 30] },
+        { from: '2011-03-07', value: [13, 30] },
+        { from: '2012-03-05', value: [13, 0] },
+      ],
+    ],
     ['market_close', [{ from: null, value: [16, 0] }]],
   ])
 
@@ -61,4 +85,17 @@ export class HKEX extends MarketCalendar {
   ])
 
   override adhocHolidays = hk.HKClosedDay
+
+  override specialTimes = {
+    market_close: [
+      {
+        time: [12, 0] as TimeOfDay,
+        calendar: new HolidayCalendar([
+          hk.ChristmasEve,
+          hk.NewYearsEve,
+          hk.LunarNewYearsEve,
+        ]),
+      },
+    ],
+  }
 }

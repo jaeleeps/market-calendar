@@ -1528,12 +1528,12 @@ test.group('CME calendars', () => {
     // Monday's trade date opens on the Sunday.
     assert.equal(
       row(equity, '2024-06-03'),
-      'Sun 02 17:00 to 16:00 break=15:15-15:30',
+      'Sun 02 17:00 to 16:00 break=15:15-15:15',
     )
     assert.equal(equity.openOffset, -1)
   })
 
-  test('follows the equity session through its three eras', ({ assert }) => {
+  test('follows the equity session through its four eras', ({ assert }) => {
     assert.equal(
       row(equity, '2004-06-02'),
       'Tue 01 17:00 to 16:00 break=15:15-15:30',
@@ -1545,8 +1545,13 @@ test.group('CME calendars', () => {
       'Sun 01 15:30 to 15:15 break=15:15-15:15',
     )
     assert.equal(
-      row(equity, '2024-06-03'),
-      'Sun 02 17:00 to 16:00 break=15:15-15:30',
+      row(equity, '2021-06-25'),
+      'Thu 24 17:00 to 16:00 break=15:15-15:30',
+    )
+    // The pause ended on 2021-06-28: a zero-length break from then.
+    assert.equal(
+      row(equity, '2021-06-28'),
+      'Sun 27 17:00 to 16:00 break=15:15-15:15',
     )
   })
 
@@ -1557,9 +1562,12 @@ test.group('CME calendars', () => {
       row(equity, '2021-04-02'),
       'Thu 01 17:00 to 08:15 break=08:15-08:15',
     )
+    // From 2023 a short session only when the jobs report falls on it.
+    assert.equal(row(equity, '2024-03-29'), 'closed')
+    assert.equal(row(equity, '2025-04-18'), 'closed')
     assert.equal(
-      row(equity, '2024-03-29'),
-      'Thu 28 17:00 to 08:15 break=08:15-08:15',
+      row(equity, '2026-04-03'),
+      'Thu 02 17:00 to 08:15 break=08:15-08:15',
     )
   })
 
@@ -2040,9 +2048,25 @@ test.group('European, Australian and 24-hour calendars', () => {
     )
   })
 
+  test('ASX closes for its one-off days', ({ assert }) => {
+    for (const date of ['1999-12-31', '2010-04-26', '2011-04-26']) {
+      assert.equal(session('ASX', date), 'closed', date)
+    }
+  })
+
   test('ASX closes early on the eves', ({ assert }) => {
     assert.equal(session('ASX', '2024-12-24'), 'Tue 24 10:00-14:10')
     assert.equal(session('ASX', '2024-12-31'), 'Tue 31 10:00-14:10')
+  })
+
+  test('ASX stopped moving a weekend eve to the Friday in 2022', ({
+    assert,
+  }) => {
+    // Christmas Eve 2021 fell on a Friday anyway; 2016 was a Saturday.
+    assert.equal(session('ASX', '2016-12-23'), 'Fri 23 10:00-14:10')
+    // 2022's eves fell on Saturdays and the Fridays traded a full day.
+    assert.equal(session('ASX', '2022-12-23'), 'Fri 23 10:00-16:10')
+    assert.equal(session('ASX', '2022-12-30'), 'Fri 30 10:00-16:10')
   })
 
   test('SIX observes the Swiss holidays', ({ assert }) => {
@@ -2077,6 +2101,9 @@ test.group('European, Australian and 24-hour calendars', () => {
     // The fixed income calendar shuts on those days instead.
     assert.include(holidays('EUREX_Bond', 2024), '2024-12-24')
     assert.include(holidays('EUREX_Bond', 2024), '2024-12-31')
+    // The open moved forward from 08:00 to 01:10 on 2018-12-10.
+    assert.equal(session('EUREX_Bond', '2018-12-07'), 'Fri 07 08:00-22:00')
+    assert.equal(session('EUREX_Bond', '2018-12-10'), 'Mon 10 01:10-22:00')
   })
 
   test('EUREX_PrePost carries the extended sessions', ({ assert }) => {
@@ -2168,20 +2195,71 @@ test.group('CME Globex products', () => {
   })
 
   test('differs on Good Friday by product', ({ assert }) => {
-    assert.equal(day('CME Globex Equity', '2024-03-29'), 'Thu 28 17:00-08:15')
+    // 2026's Good Friday carries the jobs report, so the financial products
+    // trade a short session.
+    assert.equal(day('CME Globex Equity', '2026-04-03'), 'Thu 02 17:00-08:15')
     assert.equal(
-      day('CME Globex Fixed Income', '2024-03-29'),
-      'Thu 28 17:00-10:15',
+      day('CME Globex Fixed Income', '2026-04-03'),
+      'Thu 02 17:00-10:15',
     )
+    assert.equal(day('CMEGlobex_FX', '2026-04-03'), 'Thu 02 17:00-10:15')
+    assert.equal(day('CME Globex Crypto', '2026-04-03'), 'Thu 02 17:00-10:15')
     // Energy and the agricultural products shut outright.
-    assert.equal(day('CMEGlobex_Energy', '2024-03-29'), 'closed')
-    assert.equal(day('CMEGlobex_Grains', '2024-03-29'), 'closed')
+    assert.equal(day('CMEGlobex_Energy', '2026-04-03'), 'closed')
+    assert.equal(day('CMEGlobex_Grains', '2026-04-03'), 'closed')
+  })
+
+  test('closes for a Good Friday without a jobs report', ({ assert }) => {
+    for (const name of [
+      'CME Globex Equity',
+      'CME Globex Fixed Income',
+      'CMEGlobex_FX',
+      'CME Globex Crypto',
+    ]) {
+      assert.equal(day(name, '2024-03-29'), 'closed', name)
+      assert.equal(day(name, '2025-04-18'), 'closed', name)
+    }
   })
 
   test('closes early on the Friday after Thanksgiving', ({ assert }) => {
     assert.equal(day('CME Globex Equity', '2024-11-29'), 'Thu 28 17:00-12:15')
-    assert.equal(day('CMEGlobex_Energy', '2024-11-29'), 'Thu 28 17:00-12:45')
+    // Energy, metals, FX and crypto moved to 13:45 in 2024.
+    assert.equal(day('CMEGlobex_Energy', '2023-11-24'), 'Thu 23 17:00-12:45')
+    assert.equal(day('CMEGlobex_Energy', '2024-11-29'), 'Thu 28 17:00-13:45')
+    assert.equal(day('CMEGlobex_FX', '2023-11-24'), 'Thu 23 17:00-12:15')
+    assert.equal(day('CMEGlobex_FX', '2024-11-29'), 'Thu 28 17:00-13:45')
     assert.equal(day('CMEGlobex_Livestock', '2024-11-29'), 'Fri 29 08:30-12:05')
+    assert.match(day('CMEGlobex_Grains', '2024-11-29'), /^Thu 28 19:00-12:05/)
+  })
+
+  test('closes FX and crypto later on Christmas Eve from 2024', ({
+    assert,
+  }) => {
+    for (const name of ['CMEGlobex_FX', 'CME Globex Crypto']) {
+      assert.match(day(name, '2020-12-24'), /-12:15$/, name)
+      assert.match(day(name, '2024-12-24'), /-12:45$/, name)
+    }
+    assert.match(day('CMEGlobex_Energy', '2024-12-24'), /-12:45$/)
+  })
+
+  test('closes energy at noon for a Friday holiday', ({ assert }) => {
+    // From 2022 energy closes at 13:30 for the holidays it trades through,
+    // but at noon when one falls on, or is observed on, a Friday.
+    assert.match(day('CMEGlobex_Energy', '2024-07-04'), /-13:30$/)
+    assert.match(day('CMEGlobex_Energy', '2025-07-04'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2026-06-19'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2026-07-03'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2027-06-18'), /-13:30$/)
+    // Labor Day closed at noon before 2022 and at 13:30 after.
+    assert.match(day('CMEGlobex_Energy', '2021-09-06'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2022-09-05'), /-13:30$/)
+    assert.match(day('CMEGlobex_FX', '2026-07-03'), /-12:00$/)
+    assert.match(day('CME Globex Crypto', '2025-07-04'), /-12:00$/)
+  })
+
+  test('closes grains for Juneteenth, unlike livestock', ({ assert }) => {
+    assert.equal(day('CMEGlobex_Grains', '2024-06-19'), 'closed')
+    assert.equal(day('CMEGlobex_Livestock', '2024-06-19'), 'Wed 19 08:30-13:05')
   })
 
   test('gives the agricultural products their own hours', ({ assert }) => {
@@ -2237,6 +2315,7 @@ test.group('SIFMA calendars', () => {
       '2024-01-01',
       '2024-01-15', // Martin Luther King Day
       '2024-02-19',
+      '2024-03-29', // Good Friday, with no jobs report that day
       '2024-05-27',
       '2024-06-19',
       '2024-07-04',
@@ -2254,6 +2333,7 @@ test.group('SIFMA calendars', () => {
     assert.deepEqual(
       cal.earlyCloses(year).map((d) => d.date.toISODate()),
       [
+        '2024-03-28', // the day before Good Friday
         '2024-05-24', // the Friday before Memorial Day
         '2024-07-03',
         '2024-11-29', // the day after Thanksgiving
@@ -2283,10 +2363,24 @@ test.group('SIFMA calendars', () => {
     assert.equal(close('2025-01-09'), '14:00') // Carter
   })
 
-  test('the US desk stops closing for Good Friday after 2020', ({ assert }) => {
-    // SIFMA decides year by year from 2021, so no rule covers it.
-    assert.include(holidays('SIFMA_US', 2020), '2020-04-10')
-    assert.notInclude(holidays('SIFMA_US', 2024), '2024-03-29')
+  test('the US desk closes Good Friday by the jobs report', ({ assert }) => {
+    const close = (date: string) => {
+      const [day] = getCalendar('SIFMA_US').schedule(date, date)
+      return day ? day.market_close.toFormat('HH:mm') : 'closed'
+    }
+    // Through 2020: closed, and 14:00 the day before, bar listed years.
+    assert.equal(close('2019-04-19'), 'closed')
+    assert.equal(close('2019-04-18'), '14:00')
+    assert.equal(close('2010-04-02'), '12:00')
+    assert.equal(close('2010-04-01'), '17:30')
+    assert.equal(close('2007-04-06'), '11:00')
+    // From 2021: 12:00 when the jobs report falls on it, and a full day
+    // before; otherwise closed, and 14:00 the day before.
+    assert.equal(close('2021-04-02'), '12:00')
+    assert.equal(close('2021-04-01'), '17:30')
+    assert.equal(close('2024-03-29'), 'closed')
+    assert.equal(close('2024-03-28'), '14:00')
+    assert.equal(close('2026-04-03'), '12:00')
     // The other two desks keep it as a UK bank holiday.
     assert.include(holidays('SIFMA_UK', 2024), '2024-03-29')
     assert.include(holidays('SIFMA_JP', 2024), '2024-03-29')
@@ -2353,13 +2447,17 @@ test.group('BMF and TASE calendars', () => {
     assert.notInclude(holidays('B3', 2024), '2024-07-09')
   })
 
+  test('BMF closed for the 2014 World Cup opener', ({ assert }) => {
+    assert.include(holidays('B3', 2014), '2014-06-12')
+  })
+
   test('BMF moves Carnival with Easter', ({ assert }) => {
     // Carnival is 48 and 47 days before Easter, so it tracks it.
     assert.include(holidays('B3', 2023), '2023-02-20')
     assert.include(holidays('B3', 2023), '2023-02-21')
   })
 
-  test('TASE trades Sunday to Thursday', ({ assert }) => {
+  test('TASE traded Sunday to Thursday until 2026', ({ assert }) => {
     assert.deepEqual(
       getCalendar('TASE')
         .validDays('2024-06-02', '2024-06-08')
@@ -2371,6 +2469,29 @@ test.group('BMF and TASE calendars', () => {
     assert.equal(day.market_close.toFormat('HH:mm'), '15:59')
   })
 
+  test('TASE moved to a Monday-to-Friday week in 2026', ({ assert }) => {
+    const tase = getCalendar('TASE')
+    assert.deepEqual(
+      tase.validDays('2026-01-01', '2026-01-10').map((d) => d.toISODate()),
+      [
+        '2026-01-01',
+        '2026-01-04', // the last Sunday session
+        '2026-01-05',
+        '2026-01-06',
+        '2026-01-07',
+        '2026-01-08',
+        '2026-01-09', // the first Friday session
+      ],
+    )
+    const [friday] = tase.schedule('2026-01-09', '2026-01-09')
+    assert.equal(friday.market_close.toFormat('HH:mm'), '13:34')
+    const [monday] = tase.schedule('2026-01-12', '2026-01-12')
+    assert.equal(monday.market_close.toFormat('HH:mm'), '15:59')
+    // Friday holidays now matter: Rosh Hashanah eve, 2026-09-11.
+    assert.lengthOf(tase.validDays('2026-09-11', '2026-09-11'), 0)
+    assert.lengthOf(tase.validDays('2027-10-11', '2027-10-11'), 0)
+  })
+
   test('TASE closes for the listed lunar holidays', ({ assert }) => {
     const y2024 = holidays('TASE', 2024)
     assert.include(y2024, '2024-04-22') // Passover
@@ -2378,6 +2499,16 @@ test.group('BMF and TASE calendars', () => {
     assert.include(y2024, '2024-10-03') // Rosh Hashanah
     assert.include(y2024, '2024-10-11') // Yom Kippur
     assert.lengthOf(y2024, 19)
+  })
+
+  test('TASE closes for election days, not Shushan Purim', ({ assert }) => {
+    assert.include(holidays('TASE', 2021), '2021-03-23') // Knesset election
+    // The 2023 municipal elections were postponed to February 2024.
+    assert.notInclude(holidays('TASE', 2023), '2023-10-31')
+    assert.include(holidays('TASE', 2024), '2024-02-27')
+    // Purim closes the exchange; Shushan Purim, the day after, does not.
+    assert.include(holidays('TASE', 2024), '2024-03-24')
+    assert.notInclude(holidays('TASE', 2024), '2024-03-25')
   })
 
   test('resolves the aliases', ({ assert }) => {
@@ -2400,6 +2531,7 @@ test.group('Indian exchanges', () => {
         .holidays('2024-01-01', '2024-12-31')
         .map((d) => d.toISODate()),
       [
+        '2024-01-22', // Ram Mandir ceremony, announced that week
         '2024-01-26', // Republic Day
         '2024-03-08', // Mahashivratri
         '2024-03-25', // Holi
@@ -2414,6 +2546,7 @@ test.group('Indian exchanges', () => {
         '2024-10-02', // Gandhi Jayanti
         '2024-11-01', // Diwali
         '2024-11-15', // Gurunanak Jayanti
+        '2024-11-20', // Maharashtra Assembly elections
         '2024-12-25',
       ],
     )
@@ -2456,6 +2589,7 @@ test.group('HKEX calendar', () => {
       '2024-05-15', //                             Buddha's birthday
       '2024-06-10', //                             Dragon Boat
       '2024-07-01', //                             HKSAR establishment
+      '2024-09-06', //                             Typhoon Yagi
       '2024-09-18', //                             day after Mid-Autumn
       '2024-10-01', //                             National Day
       '2024-10-11', //                             Chung Yeung
@@ -2484,6 +2618,43 @@ test.group('HKEX calendar', () => {
   test('closes for the listed one-off days', ({ assert }) => {
     // Hong Kong shuts for typhoons, which no rule describes.
     assert.include(holidays(2023), '2023-09-08')
+    assert.include(holidays(2020), '2020-10-13')
+    assert.include(holidays(2021), '2021-10-13')
+  })
+
+  test('keeps the hours of each era', ({ assert }) => {
+    const hours = (date: string) => {
+      const [d] = hkex.schedule(date, date)
+      return [d.market_open, d.break_start, d.break_end, d.market_close]
+        .map((t) => t.toFormat('HH:mm'))
+        .join(' ')
+    }
+    assert.equal(hours('2011-03-04'), '10:00 12:30 14:30 16:00')
+    assert.equal(hours('2011-03-07'), '09:30 12:00 13:30 16:00')
+    assert.equal(hours('2012-03-05'), '09:30 12:00 13:00 16:00')
+  })
+
+  test('closes at noon on the eves of the New Year', ({ assert }) => {
+    const year = hkex.schedule('2024-01-01', '2024-12-31')
+    assert.deepEqual(
+      hkex.earlyCloses(year).map((d) => d.date.toISODate()),
+      ['2024-02-09', '2024-12-24', '2024-12-31'],
+    )
+    const [eve] = hkex.schedule('2024-12-24', '2024-12-24')
+    assert.equal(eve.market_close.toFormat('HH:mm'), '12:00')
+    // No afternoon session: the break collapses onto the close.
+    assert.equal(eve.break_end.toFormat('HH:mm'), '12:00')
+  })
+
+  test('adds a day when Ching Ming meets Easter Monday', ({ assert }) => {
+    assert.deepEqual(
+      hkex.validDays('2021-04-01', '2021-04-07').map((d) => d.toISODate()),
+      ['2021-04-01', '2021-04-07'],
+    )
+    assert.deepEqual(
+      hkex.validDays('2026-04-02', '2026-04-08').map((d) => d.toISODate()),
+      ['2026-04-02', '2026-04-08'],
+    )
   })
 })
 
@@ -2534,8 +2705,29 @@ test.group('SSE calendar', () => {
     assert.include(y2025, '2025-10-08') // and National Day into October
   })
 
+  test('follows the published 2027 arrangement', ({ assert }) => {
+    assert.deepEqual(
+      sse.validDays('2027-02-01', '2027-02-19').map((d) => d.toISODate()),
+      [
+        '2027-02-01',
+        '2027-02-02',
+        '2027-02-03',
+        '2027-02-04',
+        // Spring Festival, 5 to 12 February
+        '2027-02-15',
+        '2027-02-16',
+        '2027-02-17',
+        '2027-02-18',
+        '2027-02-19',
+      ],
+    )
+    // Mid-Autumn is listed, not guessed: 15 September in 2027.
+    assert.include(holidays(2027), '2027-09-15')
+    assert.lengthOf(holidays(2027), 18)
+  })
+
   test('falls back on the guessed rules past the list', ({ assert }) => {
-    // The published arrangement runs out in 2026, so 2028 comes from rules.
+    // The published arrangement runs out in 2027, so 2028 comes from rules.
     const y2028 = holidays(2028)
     assert.isAbove(y2028.length, 20)
     assert.include(y2028, '2028-10-01') // National Day, a fixed date
