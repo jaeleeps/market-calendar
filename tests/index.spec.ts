@@ -2359,7 +2359,7 @@ test.group('BMF and TASE calendars', () => {
     assert.include(holidays('B3', 2023), '2023-02-21')
   })
 
-  test('TASE trades Sunday to Thursday', ({ assert }) => {
+  test('TASE traded Sunday to Thursday until 2026', ({ assert }) => {
     assert.deepEqual(
       getCalendar('TASE')
         .validDays('2024-06-02', '2024-06-08')
@@ -2369,6 +2369,29 @@ test.group('BMF and TASE calendars', () => {
     const [day] = getCalendar('TASE').schedule('2024-06-03', '2024-06-03')
     assert.equal(day.market_open.toFormat('HH:mm'), '10:00')
     assert.equal(day.market_close.toFormat('HH:mm'), '15:59')
+  })
+
+  test('TASE moved to a Monday-to-Friday week in 2026', ({ assert }) => {
+    const tase = getCalendar('TASE')
+    assert.deepEqual(
+      tase.validDays('2026-01-01', '2026-01-10').map((d) => d.toISODate()),
+      [
+        '2026-01-01',
+        '2026-01-04', // the last Sunday session
+        '2026-01-05',
+        '2026-01-06',
+        '2026-01-07',
+        '2026-01-08',
+        '2026-01-09', // the first Friday session
+      ],
+    )
+    const [friday] = tase.schedule('2026-01-09', '2026-01-09')
+    assert.equal(friday.market_close.toFormat('HH:mm'), '13:34')
+    const [monday] = tase.schedule('2026-01-12', '2026-01-12')
+    assert.equal(monday.market_close.toFormat('HH:mm'), '15:59')
+    // Friday holidays now matter: Rosh Hashanah eve, 2026-09-11.
+    assert.lengthOf(tase.validDays('2026-09-11', '2026-09-11'), 0)
+    assert.lengthOf(tase.validDays('2027-10-11', '2027-10-11'), 0)
   })
 
   test('TASE closes for the listed lunar holidays', ({ assert }) => {

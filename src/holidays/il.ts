@@ -5,7 +5,7 @@ import { DateTime } from 'luxon'
  *
  * Israel keeps a lunar calendar, so its holidays cannot be stated as rules
  * against a Gregorian date: the reference implementation lists them, and so
- * does this. The list runs to the end of 2025.
+ * does this. The list runs to the end of 2027.
  */
 export const TASEClosedDay: DateTime[] = [
   '2019-03-21',
@@ -130,4 +130,36 @@ export const TASEClosedDay: DateTime[] = [
   '2025-10-07',
   '2025-10-13',
   '2025-10-14',
+  // From 2026 the week runs Monday to Friday, so Friday holidays appear
+  '2026-03-03',
+  '2026-04-01',
+  '2026-04-02',
+  '2026-04-07',
+  '2026-04-08',
+  '2026-04-21',
+  '2026-04-22',
+  '2026-05-21',
+  '2026-05-22',
+  '2026-07-23',
+  '2026-09-11',
+  '2026-09-18',
+  '2026-09-21',
+  '2026-09-25',
+  '2026-10-02',
+  '2026-10-27',
+  '2027-03-23',
+  '2027-04-21',
+  '2027-04-22',
+  '2027-04-27',
+  '2027-04-28',
+  '2027-05-11',
+  '2027-05-12',
+  '2027-06-10',
+  '2027-06-11',
+  '2027-08-12',
+  '2027-10-01',
+  '2027-10-08',
+  '2027-10-11',
+  '2027-10-15',
+  '2027-10-22',
 ].map((d) => DateTime.fromISO(d, { zone: 'utc' }))
