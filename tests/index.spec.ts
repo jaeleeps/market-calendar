@@ -2315,6 +2315,7 @@ test.group('SIFMA calendars', () => {
       '2024-01-01',
       '2024-01-15', // Martin Luther King Day
       '2024-02-19',
+      '2024-03-29', // Good Friday, with no jobs report that day
       '2024-05-27',
       '2024-06-19',
       '2024-07-04',
@@ -2332,6 +2333,7 @@ test.group('SIFMA calendars', () => {
     assert.deepEqual(
       cal.earlyCloses(year).map((d) => d.date.toISODate()),
       [
+        '2024-03-28', // the day before Good Friday
         '2024-05-24', // the Friday before Memorial Day
         '2024-07-03',
         '2024-11-29', // the day after Thanksgiving
@@ -2361,10 +2363,24 @@ test.group('SIFMA calendars', () => {
     assert.equal(close('2025-01-09'), '14:00') // Carter
   })
 
-  test('the US desk stops closing for Good Friday after 2020', ({ assert }) => {
-    // SIFMA decides year by year from 2021, so no rule covers it.
-    assert.include(holidays('SIFMA_US', 2020), '2020-04-10')
-    assert.notInclude(holidays('SIFMA_US', 2024), '2024-03-29')
+  test('the US desk closes Good Friday by the jobs report', ({ assert }) => {
+    const close = (date: string) => {
+      const [day] = getCalendar('SIFMA_US').schedule(date, date)
+      return day ? day.market_close.toFormat('HH:mm') : 'closed'
+    }
+    // Through 2020: closed, and 14:00 the day before, bar listed years.
+    assert.equal(close('2019-04-19'), 'closed')
+    assert.equal(close('2019-04-18'), '14:00')
+    assert.equal(close('2010-04-02'), '12:00')
+    assert.equal(close('2010-04-01'), '17:30')
+    assert.equal(close('2007-04-06'), '11:00')
+    // From 2021: 12:00 when the jobs report falls on it, and a full day
+    // before; otherwise closed, and 14:00 the day before.
+    assert.equal(close('2021-04-02'), '12:00')
+    assert.equal(close('2021-04-01'), '17:30')
+    assert.equal(close('2024-03-29'), 'closed')
+    assert.equal(close('2024-03-28'), '14:00')
+    assert.equal(close('2026-04-03'), '12:00')
     // The other two desks keep it as a UK bank holiday.
     assert.include(holidays('SIFMA_UK', 2024), '2024-03-29')
     assert.include(holidays('SIFMA_JP', 2024), '2024-03-29')

@@ -88,36 +88,98 @@ export const USPresidentsDay = new Holiday({
   offset: weekdayOffset(Weekday.MONDAY, 3),
 })
 
-export const GoodFridayThru2020 = new Holiday({
+/**
+ * The exceptions to the rules through 2020: Good Fridays that closed early
+ * rather than outright, and Thursdays before Good Friday that traded a full
+ * day. From SIFMA's 1996-2019 holiday recommendations and its March 2015
+ * press release.
+ */
+export const GoodFriday12pmEarlyCloseAdhoc = dates([
+  '1999-04-02',
+  '2010-04-02',
+  '2012-04-06',
+  '2015-04-03',
+])
+export const GoodFriday11amEarlyCloseAdhoc = dates(['2007-04-06'])
+export const DayBeforeGoodFridayNoEarlyCloseAdhoc = dates([
+  '1996-04-04',
+  '2007-04-05',
+  '2010-04-01',
+  '2012-04-05',
+  '2015-04-02',
+])
+
+/** Whether the US jobs report, out on the first Friday, falls on this date. */
+const isFirstFriday = (dt: DateTime): boolean =>
+  dt.weekday === Weekday.FRIDAY && dt.day <= 7
+
+/** A rule's observance, declining the dates `skip` picks out. */
+const unless =
+  (observance: (dt: DateTime) => DateTime, skip: (dt: DateTime) => boolean) =>
+  (dt: DateTime): DateTime | null => {
+    const observed = observance(dt)
+    return skip(observed) ? null : observed
+  }
+
+const listed = (list: DateTime[]) => (dt: DateTime) =>
+  list.some((d) => d.toISODate() === dt.toISODate())
+
+/** Good Friday through 2020, a full close apart from the listed exceptions. */
+export const GoodFridayClosedThru2020 = new Holiday({
   name: 'Good Friday Thru 2020',
   month: 1,
   day: 1,
   endDate: DateTime.utc(2020, 12, 31),
-  observance: easterOffset(-2),
+  observance: unless(
+    easterOffset(-2),
+    listed([
+      ...GoodFriday12pmEarlyCloseAdhoc,
+      ...GoodFriday11amEarlyCloseAdhoc,
+    ]),
+  ),
 })
 
-export const GoodFridayPotentialPost2020 = new Holiday({
-  name: 'Good Friday Potential Post 2020',
-  month: 1,
-  day: 1,
-  startDate: DateTime.utc(2021, 1, 1),
-  observance: easterOffset(-2),
-})
-
-export const DayBeforeGoodFriday2pmEarlyCloseThru2020 = new Holiday({
+/** The Thursday before Good Friday through 2020, a 14:00 close mostly. */
+export const DayBeforeGoodFriday2pmThru2020 = new Holiday({
   name: 'Day Before Good Friday Thru 2020',
   month: 1,
   day: 1,
   endDate: DateTime.utc(2020, 12, 31),
-  observance: easterOffset(-3),
+  observance: unless(
+    easterOffset(-3),
+    listed(DayBeforeGoodFridayNoEarlyCloseAdhoc),
+  ),
 })
 
-export const DayBeforeGoodFridayPotentialPost2020 = new Holiday({
-  name: 'Day Before Good Friday Potential Post 2020',
+/**
+ * From 2021 SIFMA recommends a full close on Good Friday unless the jobs
+ * report falls on it, in which case it closes at 12:00 and the day before
+ * trades in full. Otherwise the day before closes at 14:00.
+ */
+export const GoodFridayClosedPost2020 = new Holiday({
+  name: 'Good Friday from 2021, without a jobs report',
   month: 1,
   day: 1,
   startDate: DateTime.utc(2021, 1, 1),
-  observance: easterOffset(-3),
+  observance: unless(easterOffset(-2), isFirstFriday),
+})
+
+export const GoodFriday12pmPost2020 = new Holiday({
+  name: 'Good Friday from 2021, with a jobs report',
+  month: 1,
+  day: 1,
+  startDate: DateTime.utc(2021, 1, 1),
+  observance: unless(easterOffset(-2), (dt) => !isFirstFriday(dt)),
+})
+
+export const DayBeforeGoodFriday2pmPost2020 = new Holiday({
+  name: 'Day Before Good Friday from 2021, without a jobs report',
+  month: 1,
+  day: 1,
+  startDate: DateTime.utc(2021, 1, 1),
+  observance: unless(easterOffset(-3), (dt) =>
+    isFirstFriday(dt.plus({ days: 1 })),
+  ),
 })
 
 export const USMemorialDay = new Holiday({
