@@ -2552,13 +2552,46 @@ test.group('Indian exchanges', () => {
     )
   })
 
-  test('NSE keeps the same days as BSE', ({ assert }) => {
+  const nseHours = (date: string) => {
+    const [day] = getCalendar('NSE').schedule(date, date)
+    return day
+      ? `${day.market_open.toFormat('HH:mm')}-${day.market_close.toFormat('HH:mm')}`
+      : 'closed'
+  }
+
+  test('NSE keeps BSE’s days, bar the Muhurat sessions', ({ assert }) => {
     const days = (name: string) =>
       getCalendar(name)
         .validDays('2024-01-01', '2024-12-31')
         .map((d) => d.toISODate())
-    assert.deepEqual(days('NSE'), days('BSE'))
+    // Diwali closes BSE; NSE holds its evening Muhurat session.
+    assert.deepEqual(
+      days('NSE').filter((d) => !days('BSE').includes(d)),
+      ['2024-11-01'],
+    )
+    assert.equal(nseHours('2024-11-01'), '18:00-19:00')
+    assert.equal(nseHours('2025-10-21'), '13:45-14:45') // an afternoon one
     assert.equal(getCalendar('xnse').name, 'NSE')
+  })
+
+  test('NSE keeps the hours of each era', ({ assert }) => {
+    assert.equal(nseHours('1997-08-08'), '09:00-14:30')
+    assert.equal(nseHours('2009-06-01'), '09:55-15:30')
+    assert.equal(nseHours('2010-06-01'), '09:00-15:30') // the pre-open pilot
+    assert.equal(nseHours('2011-06-01'), '09:15-15:30')
+  })
+
+  test('NSE halted for the 2021 telecom failure', ({ assert }) => {
+    const nse = getCalendar('NSE')
+    const [day] = nse.schedule('2021-02-24', '2021-02-24', {
+      interruptions: true,
+    })
+    assert.equal(day.market_close.toFormat('HH:mm'), '17:00')
+    assert.equal(day.interruption_start_1.toFormat('HH:mm'), '11:40')
+    assert.equal(day.interruption_end_1.toFormat('HH:mm'), '15:45')
+    const ist = (at: string) => DateTime.fromISO(at, { zone: 'Asia/Kolkata' })
+    assert.isFalse(nse.openAtTime(ist('2021-02-24T12:00')))
+    assert.isTrue(nse.openAtTime(ist('2021-02-24T16:30')))
   })
 })
 
