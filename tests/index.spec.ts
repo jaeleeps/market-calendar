@@ -218,6 +218,35 @@ test.group('NYSE holidays', () => {
       '2001-09-17',
     ])
   })
+
+  test('closes for the day of mourning for Jimmy Carter', ({ assert }) => {
+    const closed = [
+      'NYSE',
+      'IEX',
+      'CFE',
+      'CBOE_Equity_Options',
+      'CBOE_Index_Options',
+      'ICE',
+      'CME_TradeDate',
+      'CME_Equity',
+      'CME_Bond',
+    ]
+    for (const name of closed) {
+      assert.deepEqual(
+        iso(getCalendar(name).validDays('2025-01-08', '2025-01-10')),
+        ['2025-01-08', '2025-01-10'],
+        name,
+      )
+    }
+    // Upstream records a normal session for these.
+    for (const name of ['CMEGlobex_EnergyAndMetals', 'CMEGlobex_Livestock']) {
+      assert.lengthOf(
+        getCalendar(name).validDays('2025-01-09', '2025-01-09'),
+        1,
+        name,
+      )
+    }
+  })
 })
 
 test.group('NYSE schedule', () => {
