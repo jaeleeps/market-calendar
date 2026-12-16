@@ -354,6 +354,7 @@ export const HurricaneSandyClosings = [
 // - President Ronald W. Reagan - June 11, 2004
 // - President Gerald R. Ford - Jan 2, 2007
 // - President George H.W. Bush - Dec 5, 2018
+// - President Jimmy Carter - Jan 9, 2025
 export const USNationalDaysofMourning = [
   '1963-11-25',
   '1968-04-09',
@@ -364,6 +365,7 @@ export const USNationalDaysofMourning = [
   '2004-06-11',
   '2007-01-02',
   '2018-12-05',
+  '2025-01-09',
 ].map((date) => DateTime.fromISO(date, { zone: 'utc' }))
 
 export const USJuneteenthAfter2022 = new Holiday({

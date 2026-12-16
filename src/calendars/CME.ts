@@ -176,10 +176,21 @@ export class CMEAgriculture extends MarketCalendar {
     us.Christmas,
   ])
 
-  override adhocHolidays = [...us.USNationalDaysofMourning]
+  /**
+   * The agricultural markets traded through the days of mourning for George
+   * H.W. Bush and Jimmy Carter, closing early for the second.
+   */
+  private static readonly TRADED_THROUGH_MOURNING = ['2018-12-05', '2025-01-09']
+
+  override adhocHolidays = us.USNationalDaysofMourning.filter(
+    (d) => !CMEAgriculture.TRADED_THROUGH_MOURNING.includes(d.toISODate()!),
+  )
 
   override specialTimes: Partial<
-    Record<MarketTimeKey, { time: TimeOfDay; calendar?: HolidayCalendar }[]>
+    Record<
+      MarketTimeKey,
+      { time: TimeOfDay; calendar?: HolidayCalendar; adhocDates?: DateTime[] }[]
+    >
   > = {
     market_close: [
       {
@@ -189,6 +200,10 @@ export class CMEAgriculture extends MarketCalendar {
           us.ChristmasEveBefore1993,
           us.ChristmasEveInOrAfter1993,
         ]),
+      },
+      {
+        time: [12, 15],
+        adhocDates: [DateTime.fromISO('2025-01-09', { zone: 'utc' })],
       },
     ],
   }

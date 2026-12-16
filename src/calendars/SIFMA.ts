@@ -23,6 +23,9 @@ const UK_ADHOC = [...sifma.UKSpringBankAdHoc, ...sifma.UKPlatinumJubilee2022]
  * Good Friday is a full closure only through 2020. After that SIFMA decides
  * year by year, depending on whether employment figures are released, so the
  * reference implementation leaves it out and so does this.
+ *
+ * The closes SIFMA or its predecessor recommended at short notice are listed
+ * date by date: September 2001, the days of mourning, Hurricane Sandy.
  */
 export class SIFMAUS extends MarketCalendar {
   static override aliases = [
@@ -56,10 +59,17 @@ export class SIFMAUS extends MarketCalendar {
     sifma.Christmas,
   ])
 
+  override adhocHolidays = [...sifma.USUnscheduledFullCloseAdhoc]
+
   override specialTimes = {
     market_close: [
       {
+        time: [12, 0] as TimeOfDay,
+        adhocDates: sifma.USUnscheduled12pmEarlyCloseAdhoc,
+      },
+      {
         time: [14, 0] as TimeOfDay,
+        adhocDates: sifma.USUnscheduled2pmEarlyCloseAdhoc,
         calendar: new HolidayCalendar([
           sifma.DayBeforeGoodFriday2pmEarlyCloseThru2020,
           sifma.DayBeforeUSMemorialDay2pmEarlyClose,

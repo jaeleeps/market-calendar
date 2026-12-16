@@ -218,6 +218,35 @@ test.group('NYSE holidays', () => {
       '2001-09-17',
     ])
   })
+
+  test('closes for the day of mourning for Jimmy Carter', ({ assert }) => {
+    const closed = [
+      'NYSE',
+      'IEX',
+      'CFE',
+      'CBOE_Equity_Options',
+      'CBOE_Index_Options',
+      'ICE',
+      'CME_TradeDate',
+      'CME_Equity',
+      'CME_Bond',
+    ]
+    for (const name of closed) {
+      assert.deepEqual(
+        iso(getCalendar(name).validDays('2025-01-08', '2025-01-10')),
+        ['2025-01-08', '2025-01-10'],
+        name,
+      )
+    }
+    // Upstream records a normal session for these.
+    for (const name of ['CMEGlobex_EnergyAndMetals', 'CMEGlobex_Livestock']) {
+      assert.lengthOf(
+        getCalendar(name).validDays('2025-01-09', '2025-01-09'),
+        1,
+        name,
+      )
+    }
+  })
 })
 
 test.group('NYSE schedule', () => {
@@ -1595,6 +1624,20 @@ test.group('CBOE and IEX calendars', () => {
     assert.equal(day.post.toFormat('HH:mm'), '17:00') // and closes post at 20:00
   })
 
+  test('gives IEX the NYSE half-days and closures', ({ assert }) => {
+    assert.equal(hours('IEX', '2024-07-03'), '09:30-13:00')
+    assert.equal(hours('IEX', '2024-12-24'), '09:30-13:00')
+    assert.equal(hours('IEX', '2018-12-05'), 'closed') // George H.W. Bush
+    const iex = getCalendar('IEX')
+    const year = iex.schedule('2024-01-01', '2024-12-31')
+    assert.deepEqual(
+      iex.earlyCloses(year).map((d) => d.date.toISODate()),
+      ['2024-07-03', '2024-11-29', '2024-12-24'],
+    )
+    // NYSE's late opens are its own; IEX has never opened late.
+    assert.lengthOf(iex.lateOpens(iex.schedule('2013-08-26', '2025-12-31')), 0)
+  })
+
   test('has no IEX session before the exchange opened', ({ assert }) => {
     const iex = getCalendar('IEX')
     assert.lengthOf(iex.validDays('2010-01-01', '2010-12-31'), 0)
@@ -2224,6 +2267,22 @@ test.group('SIFMA calendars', () => {
     )
   })
 
+  test('the US desk follows the unscheduled recommendations', ({ assert }) => {
+    const close = (date: string) => {
+      const [day] = getCalendar('SIFMA_US').schedule(date, date)
+      return day ? day.market_close.toFormat('HH:mm') : 'closed'
+    }
+    assert.equal(close('2001-09-11'), 'closed')
+    assert.equal(close('2001-09-13'), '14:00')
+    assert.equal(close('2001-09-20'), '17:30') // no recommendation from here
+    assert.equal(close('2004-06-11'), 'closed') // Reagan
+    assert.equal(close('2007-01-02'), '14:00') // Ford
+    assert.equal(close('2012-10-29'), '12:00') // Sandy, then closed
+    assert.equal(close('2012-10-30'), 'closed')
+    assert.equal(close('2018-12-05'), 'closed') // George H.W. Bush
+    assert.equal(close('2025-01-09'), '14:00') // Carter
+  })
+
   test('the US desk stops closing for Good Friday after 2020', ({ assert }) => {
     // SIFMA decides year by year from 2021, so no rule covers it.
     assert.include(holidays('SIFMA_US', 2020), '2020-04-10')
@@ -2550,6 +2609,17 @@ test.group('the last CME calendars', () => {
       getCalendar('CME Globex Equity').schedule('2024-05-27', '2024-05-27'),
       1,
     )
+  })
+
+  test('CME_Agriculture trades through the recent days of mourning', ({
+    assert,
+  }) => {
+    const ag = getCalendar('CME_Agriculture')
+    assert.lengthOf(ag.schedule('2018-12-05', '2018-12-05'), 1)
+    const [carter] = ag.schedule('2025-01-09', '2025-01-09')
+    assert.equal(carter.market_close.toFormat('HH:mm'), '12:15')
+    // The older days of mourning still close it.
+    assert.lengthOf(ag.schedule('2007-01-02', '2007-01-02'), 0)
   })
 
   test('resolves the aliases that were missing', ({ assert }) => {

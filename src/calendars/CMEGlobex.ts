@@ -12,6 +12,15 @@ import * as us from '../holidays/us'
 import * as cme from '../holidays/cme'
 import * as gx from '../holidays/cmeGlobex'
 
+/**
+ * Days of mourning the Globex calendars close for. Upstream applies none to
+ * Globex; this keeps the closures the port has always had, and leaves out
+ * 2025-01-09, for which upstream records a normal session.
+ */
+const MOURNING_CLOSURES = us.USNationalDaysofMourning.filter(
+  (d) => d.toISODate() !== '2025-01-09',
+)
+
 /** The overnight session most Globex products keep. */
 const overnight = () =>
   new ProtectedDict<Dated<TimeOfDay | null>[]>([
@@ -287,7 +296,7 @@ export class CMEGlobexEnergyAndMetals extends MarketCalendar {
     gx.ChristmasCME,
   ])
 
-  override adhocHolidays = [...us.USNationalDaysofMourning]
+  override adhocHolidays = MOURNING_CLOSURES
 
   override specialTimes: Closes = {
     market_close: [
@@ -406,7 +415,7 @@ export class CMEGlobexLivestock extends MarketCalendar {
   ])
 
   override regularHolidays = AGRICULTURE_HOLIDAYS
-  override adhocHolidays = [...us.USNationalDaysofMourning]
+  override adhocHolidays = MOURNING_CLOSURES
 
   override specialTimes: Closes = {
     market_close: [

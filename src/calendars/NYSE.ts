@@ -2,6 +2,7 @@ import { DateTime } from 'luxon'
 import {
   MarketCalendar,
   MarketTimeKey,
+  SpecialTime,
   TimeOfDay,
 } from '../core/MarketCalendar'
 import { HolidayCalendar } from '../core/HolidayCalendar'
@@ -49,7 +50,7 @@ export class NYSE extends MarketCalendar {
     'DOW',
   ]
 
-  readonly name = 'NYSE'
+  readonly name: string = 'NYSE'
   override get fullName(): string {
     return 'New York Stock Exchange'
   }
@@ -169,7 +170,7 @@ export class NYSE extends MarketCalendar {
     us.USBlackFridayBefore1993,
   ])
 
-  override specialTimes = {
+  override specialTimes: Partial<Record<MarketTimeKey, SpecialTime[]>> = {
     market_open: NYSELateOpens.map(({ time, dates }) => ({
       time: time as TimeOfDay,
       adhocDates: dates,

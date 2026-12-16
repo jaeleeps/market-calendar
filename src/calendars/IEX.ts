@@ -1,9 +1,14 @@
 import { DateTime } from 'luxon'
-import { DateLike, MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
+import {
+  DateLike,
+  MarketTimeKey,
+  SpecialTime,
+  TimeOfDay,
+} from '../core/MarketCalendar'
 import { ProtectedDict } from '../core/classRegistry'
+import { Weekday } from '../utils/constants'
 import { Dated } from '../utils/dated'
-import * as us from '../holidays/us'
+import { NYSE } from './NYSE'
 
 /** IEX began trading on this date; nothing before it is a session. */
 const FIRST_SESSION = '2013-08-25'
@@ -11,50 +16,43 @@ const FIRST_SESSION = '2013-08-25'
 /**
  * Investors Exchange.
  *
- * The holidays are the NYSE's, but only the modern rules matter: IEX opened
- * in 2013. Its pre-market starts at 08:00 and its post-market ends at 17:00,
- * both shorter than the NYSE's.
+ * The holidays are the NYSE's, so this inherits them, along with the days of
+ * mourning and the 13:00 half-days, as the reference implementation does.
+ * Only the modern rules matter: IEX opened in 2013. Its pre-market starts at
+ * 08:00 and its post-market ends at 17:00, both shorter than the NYSE's, and
+ * it has never opened late.
  */
-export class IEX extends MarketCalendar {
+export class IEX extends NYSE {
   static override aliases = ['IEX', 'Investors_Exchange']
 
-  readonly name = 'IEX'
+  override readonly name = 'IEX'
   override get fullName(): string {
     return "Investor's Exchange"
   }
-  readonly tz = 'America/New_York'
 
-  override regularMarketTimes = new ProtectedDict<Dated<TimeOfDay | null>[]>([
+  override regularMarketTimes = new ProtectedDict<Dated<TimeOfDay>[]>([
     ['pre', [{ from: '2013-03-25', value: [8, 0] }]],
     ['market_open', [{ from: null, value: [9, 30] }]],
     ['market_close', [{ from: null, value: [16, 0] }]],
     ['post', [{ from: null, value: [17, 0] }]],
   ])
 
-  override regularHolidays = new HolidayCalendar([
-    us.USNewYearsDay,
-    us.USMartinLutherKingJrAfter1998,
-    us.USPresidentsDay,
-    us.GoodFriday,
-    us.USMemorialDay,
-    us.USJuneteenthAfter2022,
-    us.USIndependenceDay,
-    us.USLaborDay,
-    us.USThanksgivingDay,
-    us.Christmas,
-  ])
+  override weekmask: Dated<Weekday[]>[] = [
+    {
+      from: null,
+      value: [
+        Weekday.MONDAY,
+        Weekday.TUESDAY,
+        Weekday.WEDNESDAY,
+        Weekday.THURSDAY,
+        Weekday.FRIDAY,
+      ],
+    },
+  ]
 
-  override adhocHolidays = [...us.ChristmasEvesAdhoc]
-
-  override specialTimes = {
-    market_close: [
-      {
-        time: [13, 0] as TimeOfDay,
-        calendar: new HolidayCalendar([us.USBlackFridayInOrAfter1993]),
-        // The 2013 Independence Day half day, which no rule covers.
-        adhocDates: [DateTime.fromISO('2013-07-03', { zone: 'utc' })],
-      },
-    ],
+  override specialTimes: Partial<Record<MarketTimeKey, SpecialTime[]>> = {
+    ...this.specialTimes,
+    market_open: [],
   }
 
   /**
