@@ -97,5 +97,10 @@ export const OZNewYearsEveFrom2022 = new Holiday({
   startDate: DateTime.utc(2022, 1, 1),
 })
 
-/** The national day of mourning for Queen Elizabeth II. */
-export const OZUniqueCloses = [DateTime.fromISO('2022-09-22', { zone: 'utc' })]
+/** One-off closures no rule describes. */
+export const OZUniqueCloses = [
+  '1999-12-31', // Y2K, declared a non-trading day in July 1999
+  '2010-04-26', // ANZAC Day fell on a Sunday
+  '2011-04-26', // ANZAC Day fell on Easter Monday
+  '2022-09-22', // the national day of mourning for Queen Elizabeth II
+].map((d) => DateTime.fromISO(d, { zone: 'utc' }))

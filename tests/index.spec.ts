@@ -2040,6 +2040,12 @@ test.group('European, Australian and 24-hour calendars', () => {
     )
   })
 
+  test('ASX closes for its one-off days', ({ assert }) => {
+    for (const date of ['1999-12-31', '2010-04-26', '2011-04-26']) {
+      assert.equal(session('ASX', date), 'closed', date)
+    }
+  })
+
   test('ASX closes early on the eves', ({ assert }) => {
     assert.equal(session('ASX', '2024-12-24'), 'Tue 24 10:00-14:10')
     assert.equal(session('ASX', '2024-12-31'), 'Tue 31 10:00-14:10')
