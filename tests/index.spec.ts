@@ -249,6 +249,40 @@ test.group('NYSE holidays', () => {
   })
 })
 
+test.group('validDays', () => {
+  test('returns the same days across year boundaries', ({ assert }) => {
+    const cal = nyse()
+    assert.deepEqual(iso(cal.validDays('2024-12-30', '2025-01-03')), [
+      '2024-12-30',
+      '2024-12-31',
+      '2025-01-02',
+      '2025-01-03',
+    ])
+    assert.deepEqual(iso(cal.validDays('2025-01-03', '2024-12-30')), [])
+    // Session dates are midnight in the exchange's timezone.
+    assert.equal(
+      cal.validDays('2025-03-10', '2025-03-10')[0].toISO(),
+      '2025-03-10T00:00:00.000-04:00',
+    )
+  })
+
+  test('sees closures added after an earlier call', ({ assert }) => {
+    const cal = nyse()
+    assert.lengthOf(cal.validDays('2030-06-03', '2030-06-03'), 1)
+    cal.adhocHolidays.push(DateTime.utc(2030, 6, 3))
+    assert.lengthOf(cal.validDays('2030-06-03', '2030-06-03'), 0)
+    cal.adhocHolidays = cal.adhocHolidays.slice(0, -1)
+    assert.lengthOf(cal.validDays('2030-06-03', '2030-06-03'), 1)
+  })
+
+  test('sees a weekmask replaced after an earlier call', ({ assert }) => {
+    const cal = nyse()
+    assert.lengthOf(cal.validDays('2030-06-01', '2030-06-01'), 0) // Saturday
+    cal.weekmask = [{ from: null, value: [6] }]
+    assert.lengthOf(cal.validDays('2030-06-01', '2030-06-01'), 1)
+  })
+})
+
 test.group('NYSE schedule', () => {
   test('excludes weekends and holidays', ({ assert }) => {
     assert.deepEqual(iso(nyse().validDays('2024-06-28', '2024-07-08')), [
