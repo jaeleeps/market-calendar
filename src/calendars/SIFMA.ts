@@ -1,9 +1,9 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import * as sifma from '../holidays/sifma'
-import * as jp from '../holidays/jp'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import * as sifma from '../holidays/sifma.js'
+import * as jp from '../holidays/jp.js'
 
 const times = (open: TimeOfDay, close: TimeOfDay) =>
   new ProtectedDict<Dated<TimeOfDay | null>[]>([

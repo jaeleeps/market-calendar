@@ -1,11 +1,11 @@
 import { DateTime } from 'luxon'
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { Holiday } from '../core/Holiday'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { Weekday } from '../utils/constants'
-import { TASEClosedDay } from '../holidays/il'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { Holiday } from '../core/Holiday.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { Weekday } from '../utils/constants.js'
+import { TASEClosedDay } from '../holidays/il.js'
 
 /** The first session of the Monday-to-Friday week. */
 const MONDAY_TO_FRIDAY = '2026-01-05'

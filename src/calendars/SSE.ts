@@ -1,9 +1,9 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { SSEClosedDay } from '../holidays/cnHolidays'
-import { SSEForwardHolidays } from '../holidays/sse'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { SSEClosedDay } from '../holidays/cnHolidays.js'
+import { SSEForwardHolidays } from '../holidays/sse.js'
 
 /**
  * Shanghai Stock Exchange.

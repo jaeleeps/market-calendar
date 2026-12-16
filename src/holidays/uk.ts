@@ -1,13 +1,13 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
+import { Holiday } from '../core/Holiday.js'
 import {
   easterMondayObservance,
   goodFridayObservance,
   previousFriday,
   weekdayOffset,
   weekendToMonday,
-} from '../utils/rules'
-import { Weekday } from '../utils/constants'
+} from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * UK bank holidays, as the London Stock Exchange observes them.

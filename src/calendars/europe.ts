@@ -1,14 +1,14 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { GoodFriday } from '../holidays/us'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { GoodFriday } from '../holidays/us.js'
 import {
   EasterMonday,
   WeekendBoxingDay,
   WeekendChristmas,
-} from '../holidays/uk'
-import * as eu from '../holidays/eu'
+} from '../holidays/uk.js'
+import * as eu from '../holidays/eu.js'
 
 const times = (open: TimeOfDay, close: TimeOfDay) =>
   new ProtectedDict<Dated<TimeOfDay | null>[]>([

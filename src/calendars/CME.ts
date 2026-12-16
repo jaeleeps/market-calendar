@@ -3,12 +3,12 @@ import {
   MarketCalendar,
   MarketTimeKey,
   TimeOfDay,
-} from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import * as us from '../holidays/us'
-import * as cme from '../holidays/cme'
+} from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import * as us from '../holidays/us.js'
+import * as cme from '../holidays/cme.js'
 
 /** CME shortened its equity session between these two dates. */
 const LEGACY_HOURS_START = '2005-09-12'

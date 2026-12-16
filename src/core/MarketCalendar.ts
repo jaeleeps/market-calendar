@@ -1,9 +1,9 @@
 import { DateTime } from 'luxon'
-import { HolidayCalendar } from './HolidayCalendar'
-import { ProtectedDict } from './classRegistry'
-import { Weekday } from '../utils/constants'
-import { MarketDaySchedule, MarketSchedule } from '../utils/types'
-import { Dated, latestValue, valueOn } from '../utils/dated'
+import { HolidayCalendar } from './HolidayCalendar.js'
+import { ProtectedDict } from './classRegistry.js'
+import { Weekday } from '../utils/constants.js'
+import { MarketDaySchedule, MarketSchedule } from '../utils/types.js'
+import { Dated, latestValue, valueOn } from '../utils/dated.js'
 
 /**
  * A wall-clock time in the exchange's timezone.

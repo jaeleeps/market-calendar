@@ -1,7 +1,7 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { BSEClosedDay } from '../holidays/in'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { BSEClosedDay } from '../holidays/in.js'
 
 const indianHours = () =>
   new ProtectedDict<Dated<TimeOfDay | null>[]>([
@@ -29,4 +29,4 @@ export class BSE extends MarketCalendar {
   override adhocHolidays = BSEClosedDay
 }
 
-export { NSE } from './NSE'
+export { NSE } from './NSE.js'

@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon'
-import { Weekday } from '../utils/constants'
-import { Holiday } from '../core/Holiday'
+import { Weekday } from '../utils/constants.js'
+import { Holiday } from '../core/Holiday.js'
 
 /**
  * Saturday closures of the New York Stock Exchange.

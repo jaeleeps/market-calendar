@@ -1,10 +1,10 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { USNewYearsDay } from '../holidays/us'
-import { autumnalCitizenDates } from '../holidays/jpxEquinox'
-import * as jp from '../holidays/jp'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { USNewYearsDay } from '../holidays/us.js'
+import { autumnalCitizenDates } from '../holidays/jpxEquinox.js'
+import * as jp from '../holidays/jp.js'
 
 /**
  * Japan Exchange Group.

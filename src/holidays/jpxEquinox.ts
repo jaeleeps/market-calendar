@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon'
-import { sundayToMonday } from '../utils/rules'
-import { Weekday } from '../utils/constants'
+import { sundayToMonday } from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * The equinoxes Japan observes as public holidays.

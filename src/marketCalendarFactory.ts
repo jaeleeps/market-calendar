@@ -1,21 +1,21 @@
-import { MarketCalendar } from './core/MarketCalendar'
-import { Registry } from './core/classRegistry'
-import { NYSE } from './calendars/NYSE'
+import { MarketCalendar } from './core/MarketCalendar.js'
+import { Registry } from './core/classRegistry.js'
+import { NYSE } from './calendars/NYSE.js'
 import {
   CMEAgriculture,
   CMEBond,
   CMEEquity,
   CMETradeDate,
-} from './calendars/CME'
-import { CBOEEquityOptions, CBOEIndexOptions, CFE } from './calendars/CBOE'
-import { IEX } from './calendars/IEX'
-import { JPX } from './calendars/JPX'
-import { LSE } from './calendars/LSE'
-import { TSX } from './calendars/TSX'
-import { ASX } from './calendars/ASX'
-import { Forex } from './calendars/Forex'
-import { ICE } from './calendars/ICE'
-import { EUREX, EUREXBond, EUREXPrePost, OSE, SIX } from './calendars/europe'
+} from './calendars/CME.js'
+import { CBOEEquityOptions, CBOEIndexOptions, CFE } from './calendars/CBOE.js'
+import { IEX } from './calendars/IEX.js'
+import { JPX } from './calendars/JPX.js'
+import { LSE } from './calendars/LSE.js'
+import { TSX } from './calendars/TSX.js'
+import { ASX } from './calendars/ASX.js'
+import { Forex } from './calendars/Forex.js'
+import { ICE } from './calendars/ICE.js'
+import { EUREX, EUREXBond, EUREXPrePost, OSE, SIX } from './calendars/europe.js'
 import {
   CMEGlobexCrypto,
   CMEGlobexEnergyAndMetals,
@@ -24,13 +24,13 @@ import {
   CMEGlobexFixedIncome,
   CMEGlobexGrains,
   CMEGlobexLivestock,
-} from './calendars/CMEGlobex'
-import { SIFMAJP, SIFMAUK, SIFMAUS } from './calendars/SIFMA'
-import { BMF } from './calendars/BMF'
-import { TASE } from './calendars/TASE'
-import { BSE, NSE } from './calendars/BSE'
-import { HKEX } from './calendars/HKEX'
-import { SSE } from './calendars/SSE'
+} from './calendars/CMEGlobex.js'
+import { SIFMAJP, SIFMAUK, SIFMAUS } from './calendars/SIFMA.js'
+import { BMF } from './calendars/BMF.js'
+import { TASE } from './calendars/TASE.js'
+import { BSE, NSE } from './calendars/BSE.js'
+import { HKEX } from './calendars/HKEX.js'
+import { SSE } from './calendars/SSE.js'
 
 const registry = new Registry<MarketCalendar>()
 

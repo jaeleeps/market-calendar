@@ -4,11 +4,11 @@ import {
   MarketTimeKey,
   SpecialTime,
   TimeOfDay,
-} from '../core/MarketCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Weekday } from '../utils/constants'
-import { Dated } from '../utils/dated'
-import { NYSE } from './NYSE'
+} from '../core/MarketCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Weekday } from '../utils/constants.js'
+import { Dated } from '../utils/dated.js'
+import { NYSE } from './NYSE.js'
 
 /** IEX began trading on this date; nothing before it is a session. */
 const FIRST_SESSION = '2013-08-25'

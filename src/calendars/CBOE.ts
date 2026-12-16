@@ -1,9 +1,9 @@
 import { DateTime } from 'luxon'
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import * as us from '../holidays/us'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import * as us from '../holidays/us.js'
 
 /** The holidays every CBOE market closes for. */
 const CBOE_HOLIDAYS = new HolidayCalendar([

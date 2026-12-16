@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
-import { sundayToMonday, weekdayOffset } from '../utils/rules'
-import { Weekday } from '../utils/constants'
+import { Holiday } from '../core/Holiday.js'
+import { sundayToMonday, weekdayOffset } from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 import {
   bsd_mapping,
   dbf_mapping,
@@ -9,8 +9,8 @@ import {
   maf_mapping,
   sf_mapping,
   tsd_mapping,
-} from './cn'
-import { USNewYearsDay } from './us'
+} from './cn.js'
+import { USNewYearsDay } from './us.js'
 
 /**
  * Hong Kong holidays, as the HKEX observes them.

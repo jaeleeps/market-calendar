@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
-import { weekdayOffset, weekendToMonday } from '../utils/rules'
-import { Weekday } from '../utils/constants'
+import { Holiday } from '../core/Holiday.js'
+import { weekdayOffset, weekendToMonday } from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * Canadian holidays, as the Toronto exchange observes them.

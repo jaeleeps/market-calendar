@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
+import { Holiday } from '../core/Holiday.js'
 import {
   easterOffset,
   nearestWorkday,
@@ -9,8 +9,8 @@ import {
   sundayToMonday,
   weekdayOffset,
   weekendToMonday,
-} from '../utils/rules'
-import { Weekday } from '../utils/constants'
+} from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * Holidays of the SIFMA bond market recommendations.
