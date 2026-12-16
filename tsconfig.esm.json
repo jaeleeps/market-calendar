@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "outDir": "dist/esm"
+  },
+  "$comment": "The ES module build, alongside the CommonJS one from tsconfig.json. scripts/build.mjs marks each output directory with its module type."
+}
