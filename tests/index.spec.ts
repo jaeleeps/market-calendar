@@ -2223,8 +2223,37 @@ test.group('CME Globex products', () => {
 
   test('closes early on the Friday after Thanksgiving', ({ assert }) => {
     assert.equal(day('CME Globex Equity', '2024-11-29'), 'Thu 28 17:00-12:15')
-    assert.equal(day('CMEGlobex_Energy', '2024-11-29'), 'Thu 28 17:00-12:45')
+    // Energy, metals, FX and crypto moved to 13:45 in 2024.
+    assert.equal(day('CMEGlobex_Energy', '2023-11-24'), 'Thu 23 17:00-12:45')
+    assert.equal(day('CMEGlobex_Energy', '2024-11-29'), 'Thu 28 17:00-13:45')
+    assert.equal(day('CMEGlobex_FX', '2023-11-24'), 'Thu 23 17:00-12:15')
+    assert.equal(day('CMEGlobex_FX', '2024-11-29'), 'Thu 28 17:00-13:45')
     assert.equal(day('CMEGlobex_Livestock', '2024-11-29'), 'Fri 29 08:30-12:05')
+  })
+
+  test('closes FX and crypto later on Christmas Eve from 2024', ({
+    assert,
+  }) => {
+    for (const name of ['CMEGlobex_FX', 'CME Globex Crypto']) {
+      assert.match(day(name, '2020-12-24'), /-12:15$/, name)
+      assert.match(day(name, '2024-12-24'), /-12:45$/, name)
+    }
+    assert.match(day('CMEGlobex_Energy', '2024-12-24'), /-12:45$/)
+  })
+
+  test('closes energy at noon for a Friday holiday', ({ assert }) => {
+    // From 2022 energy closes at 13:30 for the holidays it trades through,
+    // but at noon when one falls on, or is observed on, a Friday.
+    assert.match(day('CMEGlobex_Energy', '2024-07-04'), /-13:30$/)
+    assert.match(day('CMEGlobex_Energy', '2025-07-04'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2026-06-19'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2026-07-03'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2027-06-18'), /-13:30$/)
+    // Labor Day closed at noon before 2022 and at 13:30 after.
+    assert.match(day('CMEGlobex_Energy', '2021-09-06'), /-12:00$/)
+    assert.match(day('CMEGlobex_Energy', '2022-09-05'), /-13:30$/)
+    assert.match(day('CMEGlobex_FX', '2026-07-03'), /-12:00$/)
+    assert.match(day('CME Globex Crypto', '2025-07-04'), /-12:00$/)
   })
 
   test('gives the agricultural products their own hours', ({ assert }) => {

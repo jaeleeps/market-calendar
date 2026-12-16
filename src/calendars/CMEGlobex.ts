@@ -34,6 +34,12 @@ const closesAt = (time: TimeOfDay, rules: unknown[]): SpecialTime => ({
   calendar: new HolidayCalendar(rules as never[]),
 })
 
+/** Shorthand for a special close on listed dates. */
+const closesOn = (time: TimeOfDay, iso: string[]): SpecialTime => ({
+  time,
+  adhocDates: iso.map((d) => DateTime.fromISO(d, { zone: 'utc' })),
+})
+
 type Closes = Partial<Record<MarketTimeKey, SpecialTime[]>>
 
 /**
@@ -185,7 +191,12 @@ export class CMEGlobexFixedIncome extends MarketCalendar {
   }
 }
 
-/** CME Globex FX futures. */
+/**
+ * CME Globex FX futures.
+ *
+ * The close on Christmas Eve moved from 12:15 to 12:45 in 2024, and on the
+ * Friday after Thanksgiving to 13:45.
+ */
 export class CMEGlobexFX extends MarketCalendar {
   static override aliases = ['CMEGlobex_FX', 'CME_FX', 'CME_Currency']
 
@@ -221,13 +232,23 @@ export class CMEGlobexFX extends MarketCalendar {
       ),
       closesAt(
         [12, 15],
-        [cme.USThanksgivingFriday, us.ChristmasEveInOrAfter1993],
+        [gx.FridayAfterThanksgivingThrough2023, gx.ChristmasEveThrough2023],
       ),
+      closesAt([12, 45], [gx.ChristmasEveFrom2024]),
+      closesAt([13, 45], [gx.FridayAfterThanksgivingFrom2024]),
+      // Independence Day on a Friday, or observed on one.
+      closesOn([12, 0], ['2025-07-04', '2026-07-03']),
     ],
   }
 }
 
-/** CME Globex energy and metals futures. */
+/**
+ * CME Globex energy and metals futures.
+ *
+ * From 2022 the holidays it trades through close at 13:30, except when one
+ * falls on a Friday, or is observed on one, which closes at noon. The Friday
+ * after Thanksgiving closes at 12:45, and from 2024 at 13:45.
+ */
 export class CMEGlobexEnergyAndMetals extends MarketCalendar {
   static override aliases = [
     'CMEGlobex_EnergyAndMetals',
@@ -313,22 +334,32 @@ export class CMEGlobexEnergyAndMetals extends MarketCalendar {
           gx.USPresidentsDayPre2022,
           gx.USMemorialDayPre2022,
           gx.USIndependenceDayPre2022,
-          gx.USLaborDay,
+          gx.USLaborDayPre2022,
           gx.USThanksgivingDayPre2022,
         ],
       ),
-      closesAt([12, 45], [gx.FridayAfterThanksgiving]),
+      closesAt(
+        [12, 45],
+        [gx.FridayAfterThanksgivingThrough2023, us.ChristmasEveInOrAfter1993],
+      ),
       closesAt(
         [13, 30],
         [
           gx.USMartinLutherKingJrFrom2022,
           gx.USPresidentsDayFrom2022,
           gx.USMemorialDayFrom2022,
-          gx.USJuneteenthFrom2022,
-          gx.USIndependenceDayFrom2022,
+          gx.USJuneteenthFrom2022Through2025,
+          gx.USJuneteenthFrom2027,
+          gx.USIndependenceDayFrom2022Through2024,
+          gx.USIndependenceDayFrom2027,
+          gx.USLaborDayFrom2022,
           gx.USThanksgivingDayFrom2022,
         ],
       ),
+      closesAt([13, 45], [gx.FridayAfterThanksgivingFrom2024]),
+      // Holidays on a Friday, or observed on one, close at noon instead.
+      closesOn([12, 0], ['2025-07-04', '2026-06-19', '2026-07-03']),
+      closesOn([15, 15], ['2010-12-31']),
     ],
   }
 }
@@ -368,12 +399,16 @@ export class CMEGlobexCrypto extends MarketCalendar {
       closesAt(
         [12, 15],
         [
-          us.ChristmasEveInOrAfter1993,
+          gx.ChristmasEveThrough2023,
           cme.USIndependenceDayBefore2022PreviousDay,
           gx.USThanksgivingFridayPre2021,
         ],
       ),
-      closesAt([12, 45], [gx.USThanksgivingFridayFrom2021]),
+      closesAt(
+        [12, 45],
+        [gx.USThanksgivingFriday2021Through2023, gx.ChristmasEveFrom2024],
+      ),
+      closesAt([13, 45], [gx.FridayAfterThanksgivingFrom2024]),
       closesAt(
         [16, 0],
         [
@@ -386,6 +421,8 @@ export class CMEGlobexCrypto extends MarketCalendar {
           gx.USThanksgivingDayFrom2022,
         ],
       ),
+      // Independence Day on a Friday; later entries win over the 16:00 rule.
+      closesOn([12, 0], ['2025-07-04']),
     ],
   }
 }

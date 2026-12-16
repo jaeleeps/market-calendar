@@ -113,6 +113,44 @@ export const USIndependenceDayFrom2022 = new Holiday({
   observance: nearestWorkday,
 })
 
+/**
+ * Juneteenth and Independence Day in the years energy and metals closed at
+ * 13:30 for them. 2025 and 2026 are listed date by date instead.
+ */
+export const USJuneteenthFrom2022Through2025 = new Holiday({
+  name: 'Juneteenth 2022 to 2025',
+  month: 6,
+  day: 19,
+  startDate: DateTime.utc(2022, 6, 19),
+  endDate: DateTime.utc(2025, 12, 31),
+  observance: nearestWorkday,
+})
+
+export const USJuneteenthFrom2027 = new Holiday({
+  name: 'Juneteenth from 2027',
+  month: 6,
+  day: 19,
+  startDate: DateTime.utc(2027, 1, 1),
+  observance: nearestWorkday,
+})
+
+export const USIndependenceDayFrom2022Through2024 = new Holiday({
+  name: 'July 4th 2022 to 2024',
+  month: 7,
+  day: 4,
+  startDate: DateTime.utc(2022, 1, 1),
+  endDate: DateTime.utc(2024, 12, 31),
+  observance: nearestWorkday,
+})
+
+export const USIndependenceDayFrom2027 = new Holiday({
+  name: 'July 4th from 2027',
+  month: 7,
+  day: 4,
+  startDate: DateTime.utc(2027, 1, 1),
+  observance: nearestWorkday,
+})
+
 export const USIndependenceDayPre2022 = new Holiday({
   name: 'July 4th',
   month: 7,
@@ -168,11 +206,41 @@ export const FridayAfterThanksgiving = new Holiday({
   offset: [weekdayOffset(Weekday.THURSDAY, 4), plusOneDay],
 })
 
-export const USThanksgivingFridayFrom2021 = new Holiday({
-  name: 'Thanksgiving Friday',
+/**
+ * The Friday after Thanksgiving, split where energy, metals, FX and crypto
+ * moved their close on it to 13:45 in 2024, and from 2015, when grains and
+ * oilseeds began closing at 12:05 on it.
+ */
+export const FridayAfterThanksgivingThrough2023 = new Holiday({
+  name: 'Friday after Thanksgiving to 2023',
+  month: 11,
+  day: 1,
+  endDate: DateTime.utc(2023, 12, 31),
+  offset: [weekdayOffset(Weekday.THURSDAY, 4), plusOneDay],
+})
+
+export const FridayAfterThanksgivingFrom2024 = new Holiday({
+  name: 'Friday after Thanksgiving from 2024',
+  month: 11,
+  day: 1,
+  startDate: DateTime.utc(2024, 1, 1),
+  offset: [weekdayOffset(Weekday.THURSDAY, 4), plusOneDay],
+})
+
+export const FridayAfterThanksgivingFrom2015 = new Holiday({
+  name: 'Friday after Thanksgiving from 2015',
+  month: 11,
+  day: 1,
+  startDate: DateTime.utc(2015, 1, 1),
+  offset: [weekdayOffset(Weekday.THURSDAY, 4), plusOneDay],
+})
+
+export const USThanksgivingFriday2021Through2023 = new Holiday({
+  name: 'Thanksgiving Friday 2021 to 2023',
   month: 11,
   day: 1,
   startDate: DateTime.utc(2021, 1, 1),
+  endDate: DateTime.utc(2023, 12, 31),
   offset: [weekdayOffset(Weekday.THURSDAY, 4), plusOneDay],
 })
 
@@ -190,4 +258,41 @@ export const ChristmasCME = new Holiday({
   day: 25,
   startDate: DateTime.utc(1999, 1, 1),
   observance: nearestWorkday,
+})
+
+/**
+ * Christmas Eve, Monday to Thursday only: when Christmas is a Saturday the
+ * 24th is a full holiday. FX and crypto moved their close on it from 12:15
+ * to 12:45 in 2024, and grains and oilseeds close at 12:05 on it from 2015.
+ */
+const CHRISTMAS_EVE_DAYS = [
+  Weekday.MONDAY,
+  Weekday.TUESDAY,
+  Weekday.WEDNESDAY,
+  Weekday.THURSDAY,
+]
+
+export const ChristmasEveThrough2023 = new Holiday({
+  name: 'Christmas Eve to 2023',
+  month: 12,
+  day: 24,
+  startDate: DateTime.utc(1993, 1, 1),
+  endDate: DateTime.utc(2023, 12, 31),
+  daysOfWeek: CHRISTMAS_EVE_DAYS,
+})
+
+export const ChristmasEveFrom2024 = new Holiday({
+  name: 'Christmas Eve from 2024',
+  month: 12,
+  day: 24,
+  startDate: DateTime.utc(2024, 1, 1),
+  daysOfWeek: CHRISTMAS_EVE_DAYS,
+})
+
+export const ChristmasEveFrom2015 = new Holiday({
+  name: 'Christmas Eve from 2015',
+  month: 12,
+  day: 24,
+  startDate: DateTime.utc(2015, 1, 1),
+  daysOfWeek: CHRISTMAS_EVE_DAYS,
 })
