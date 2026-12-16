@@ -67,8 +67,7 @@
   typhoon closures and the extra Easter days of 2021 and 2026.
 - **ASX** no longer moves a weekend eve's early close to the Friday from
   2022, and adds closures in 1999, 2010 and 2011.
-- **SSE** has the published 2027 arrangement; the guessed rules now begin in
-  2028.
+- **SSE** has the published 2027 arrangement; the guessed rules now begin in 2028.
 - **BSE and NSE** add four closures, including the 2024 Ram Mandir ceremony
   and the Maharashtra elections, and drop one that was a session.
 - **B3** closes for the 2014 World Cup opener.
