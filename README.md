@@ -53,6 +53,19 @@ nyse.earlyCloses(year).map((d) => d.date.toISODate())
 // ['2024-07-03', '2024-11-29', '2024-12-24']
 ```
 
+### Bundle size
+
+The package ships ES modules and is free of side effects, so a bundler keeps
+only what you import. Importing a calendar class directly brings in that
+exchange alone; `getCalendar` looks calendars up by name, so it brings in all
+of them.
+
+```ts
+import { NYSE } from 'market-calendar'
+
+new NYSE().validDays('2024-07-01', '2024-07-08')
+```
+
 ## Calendars
 
 Thirty-six calendars, 152 names. `calendarNames()` lists them all.

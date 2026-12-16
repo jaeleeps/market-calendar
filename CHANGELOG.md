@@ -9,6 +9,14 @@
   closures and today's hours. It differs from BSE on Diwali, which NSE
   keeps open for its evening session.
 
+### Packaging
+
+- An **ES module build** alongside the CommonJS one, with
+  `sideEffects: false`, so bundlers drop the calendars an app does not use.
+  An app that imports only `NYSE` bundles about 26 KB of this package rather
+  than 199 KB; `getCalendar` still brings in every calendar. The supported
+  import paths are unchanged.
+
 ### Performance
 
 - `validDays()` works out each year's sessions once and keeps them. A repeat
