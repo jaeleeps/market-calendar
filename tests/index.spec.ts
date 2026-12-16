@@ -2400,6 +2400,7 @@ test.group('Indian exchanges', () => {
         .holidays('2024-01-01', '2024-12-31')
         .map((d) => d.toISODate()),
       [
+        '2024-01-22', // Ram Mandir ceremony, announced that week
         '2024-01-26', // Republic Day
         '2024-03-08', // Mahashivratri
         '2024-03-25', // Holi
@@ -2414,6 +2415,7 @@ test.group('Indian exchanges', () => {
         '2024-10-02', // Gandhi Jayanti
         '2024-11-01', // Diwali
         '2024-11-15', // Gurunanak Jayanti
+        '2024-11-20', // Maharashtra Assembly elections
         '2024-12-25',
       ],
     )

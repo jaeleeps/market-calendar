@@ -323,7 +323,7 @@ export const BSEClosedDay: DateTime[] = [
   '2020-04-10',
   '2020-04-14',
   '2020-05-01',
-  '2020-07-31',
+  '2020-05-25', // Id-ul-Fitr
   '2020-10-02',
   '2020-11-16',
   '2020-11-30',
@@ -373,6 +373,7 @@ export const BSEClosedDay: DateTime[] = [
   '2023-11-14',
   '2023-11-27',
   '2023-12-25',
+  '2024-01-22', // Ram Mandir Pran Pratishtha ceremony
   '2024-01-26',
   '2024-03-08',
   '2024-03-25',
@@ -387,6 +388,7 @@ export const BSEClosedDay: DateTime[] = [
   '2024-10-02',
   '2024-11-01',
   '2024-11-15',
+  '2024-11-20', // Maharashtra Assembly elections
   '2024-12-25',
   '2025-02-26',
   '2025-03-14',
@@ -402,6 +404,7 @@ export const BSEClosedDay: DateTime[] = [
   '2025-10-22',
   '2025-11-05',
   '2025-12-25',
+  '2026-01-15', // Maharashtra municipal elections
   '2026-01-26',
   '2026-03-03',
   '2026-03-26',
