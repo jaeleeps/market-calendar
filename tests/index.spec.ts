@@ -2093,6 +2093,9 @@ test.group('European, Australian and 24-hour calendars', () => {
     // The fixed income calendar shuts on those days instead.
     assert.include(holidays('EUREX_Bond', 2024), '2024-12-24')
     assert.include(holidays('EUREX_Bond', 2024), '2024-12-31')
+    // The open moved forward from 08:00 to 01:10 on 2018-12-10.
+    assert.equal(session('EUREX_Bond', '2018-12-07'), 'Fri 07 08:00-22:00')
+    assert.equal(session('EUREX_Bond', '2018-12-10'), 'Mon 10 01:10-22:00')
   })
 
   test('EUREX_PrePost carries the extended sessions', ({ assert }) => {

@@ -104,9 +104,11 @@ export class EUREXPrePost extends MarketCalendar {
 /**
  * EUREX fixed income.
  *
- * It trades through the night and skips its holidays at a weekend rather
- * than moving them, so Christmas Eve and New Year's Eve are full closures
- * here where the derivatives market only closes early.
+ * It opens at 01:10, for Asian hours, since 2018-12-10, when Eurex moved
+ * the Bund, Bobl, Schatz and Buxl futures forward from 08:00. It skips its
+ * holidays at a weekend rather than moving them, so Christmas Eve and New
+ * Year's Eve are full closures here where the derivatives market only
+ * closes early.
  */
 export class EUREXBond extends MarketCalendar {
   static override aliases = ['EUREX_Bond']
@@ -114,7 +116,16 @@ export class EUREXBond extends MarketCalendar {
   readonly name = 'EUREX_Bond'
   readonly tz = 'Europe/Berlin'
 
-  override regularMarketTimes = times([1, 10], [22, 0])
+  override regularMarketTimes = new ProtectedDict<Dated<TimeOfDay | null>[]>([
+    [
+      'market_open',
+      [
+        { from: null, value: [8, 0] },
+        { from: '2018-12-10', value: [1, 10] },
+      ],
+    ],
+    ['market_close', [{ from: null, value: [22, 0] }]],
+  ])
 
   override regularHolidays = new HolidayCalendar([
     eu.EUNewYearsDay,
