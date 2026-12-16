@@ -1,4 +1,10 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { DateTime } from 'luxon'
+import {
+  MarketCalendar,
+  MarketTimeKey,
+  SpecialTime,
+  TimeOfDay,
+} from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
 import { Dated } from '../utils/dated.js'
@@ -61,9 +67,9 @@ export class SIFMAUS extends MarketCalendar {
     sifma.Christmas,
   ])
 
-  override adhocHolidays = [...sifma.USUnscheduledFullCloseAdhoc]
+  override adhocHolidays: DateTime[] = [...sifma.USUnscheduledFullCloseAdhoc]
 
-  override specialTimes = {
+  override specialTimes: Partial<Record<MarketTimeKey, SpecialTime[]>> = {
     market_close: [
       {
         time: [11, 0] as TimeOfDay,
@@ -138,7 +144,7 @@ export class SIFMAUK extends MarketCalendar {
     sifma.UKWeekendBoxingDay,
   ])
 
-  override adhocHolidays = UK_ADHOC
+  override adhocHolidays: DateTime[] = UK_ADHOC
 }
 
 /**
@@ -197,5 +203,5 @@ export class SIFMAJP extends MarketCalendar {
     sifma.UKWeekendBoxingDay,
   ])
 
-  override adhocHolidays = UK_ADHOC
+  override adhocHolidays: DateTime[] = UK_ADHOC
 }

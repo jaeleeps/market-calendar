@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
@@ -87,7 +88,7 @@ export class JPX extends MarketCalendar {
     jp.JapanBeforeNewYearsDay,
   ])
 
-  override adhocHolidays = [
+  override adhocHolidays: DateTime[] = [
     ...jp.AscensionDays,
     ...jp.MarriageDays,
     ...jp.FuneralShowa,

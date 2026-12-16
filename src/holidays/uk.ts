@@ -42,7 +42,7 @@ export const EasterMonday = new Holiday({
  * One-off closures: VE Day anniversaries, the Queen's jubilees and funeral,
  * royal weddings, the coronation of Charles III and the 2012 Olympics.
  */
-export const UniqueCloses = dates([
+export const UniqueCloses: DateTime[] = dates([
   '1995-05-08', // 50th Anniversary
   '2020-05-08', // 75th Anniversary
   '1977-06-07',

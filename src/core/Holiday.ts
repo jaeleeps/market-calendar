@@ -57,7 +57,7 @@ export class Holiday {
     const days = Array.isArray(this.day) ? this.day : [this.day]
 
     for (const d of days) {
-      let dt = DateTime.utc(year, this.month, d)
+      let dt: DateTime = DateTime.utc(year, this.month, d)
 
       if (this.observance) {
         // An observance may decline the year outright, which is how a rule

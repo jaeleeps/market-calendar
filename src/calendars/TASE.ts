@@ -73,7 +73,7 @@ export class TASE extends MarketCalendar {
     },
   ]
 
-  override adhocHolidays = TASEClosedDay
+  override adhocHolidays: DateTime[] = TASEClosedDay
 
   override specialTimes = {
     market_close: [{ time: [13, 34] as TimeOfDay, calendar: FRIDAYS }],

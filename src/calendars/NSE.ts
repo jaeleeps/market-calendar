@@ -278,7 +278,7 @@ export class NSE extends MarketCalendar {
     ],
   ])
 
-  override adhocHolidays = NSEClosedDay
+  override adhocHolidays: DateTime[] = NSEClosedDay
 
   override specialTimes = {
     market_open: specials(MUHURAT_OPENS),

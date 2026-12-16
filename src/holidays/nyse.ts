@@ -40,13 +40,15 @@ export function saturdays(from: string, to: string): DateTime[] {
 }
 
 /** The Saturday before New Year's Day, closed only in 1916. */
-export const SatBeforeNewYearsAdhoc = dates(['1916-12-30'])
+export const SatBeforeNewYearsAdhoc: DateTime[] = dates(['1916-12-30'])
 
 /** The Saturday before Washington's Birthday. */
-export const SatBeforeWashingtonsBirthdayAdhoc = dates(['1903-02-21'])
+export const SatBeforeWashingtonsBirthdayAdhoc: DateTime[] = dates([
+  '1903-02-21',
+])
 
 /** The Saturday after Washington's Birthday; not every year was a holiday. */
-export const SatAfterWashingtonsBirthdayAdhoc = dates([
+export const SatAfterWashingtonsBirthdayAdhoc: DateTime[] = dates([
   '1901-02-23',
   '1907-02-23',
   '1929-02-23',
@@ -54,13 +56,13 @@ export const SatAfterWashingtonsBirthdayAdhoc = dates([
 ])
 
 /** The Saturdays around Lincoln's Birthday that were holidays. */
-export const SatBeforeAfterLincolnsBirthdayAdhoc = dates([
+export const SatBeforeAfterLincolnsBirthdayAdhoc: DateTime[] = dates([
   '1899-02-11',
   '1909-02-13',
 ])
 
 /** The Saturday after Good Friday. */
-export const SatAfterGoodFridayAdhoc = dates([
+export const SatAfterGoodFridayAdhoc: DateTime[] = dates([
   '1900-04-14',
   '1901-04-06',
   '1902-03-29',
@@ -78,7 +80,7 @@ export const SatAfterGoodFridayAdhoc = dates([
 ])
 
 /** The Saturday before Decoration Day. */
-export const SatBeforeDecorationAdhoc = dates([
+export const SatBeforeDecorationAdhoc: DateTime[] = dates([
   '1904-05-28',
   '1909-05-29',
   '1910-05-28',
@@ -88,7 +90,7 @@ export const SatBeforeDecorationAdhoc = dates([
 ])
 
 /** The Saturday after Decoration Day. */
-export const SatAfterDecorationAdhoc = dates([
+export const SatAfterDecorationAdhoc: DateTime[] = dates([
   '1902-05-31',
   '1913-05-31',
   '1919-05-31',
@@ -97,7 +99,7 @@ export const SatAfterDecorationAdhoc = dates([
 ])
 
 /** The Saturday before Independence Day. */
-export const SatBeforeIndependenceDayAdhoc = dates([
+export const SatBeforeIndependenceDayAdhoc: DateTime[] = dates([
   '1887-07-02',
   '1892-07-02',
   '1898-07-02',
@@ -112,7 +114,7 @@ export const SatBeforeIndependenceDayAdhoc = dates([
 ])
 
 /** The Saturday after Independence Day. */
-export const SatAfterIndependenceDayAdhoc = dates([
+export const SatAfterIndependenceDayAdhoc: DateTime[] = dates([
   '1890-07-05',
   '1902-07-05',
   '1913-07-05',
@@ -121,7 +123,7 @@ export const SatAfterIndependenceDayAdhoc = dates([
 ])
 
 /** The Saturday before Labor Day. */
-export const SatBeforeLaborDayAdhoc = dates([
+export const SatBeforeLaborDayAdhoc: DateTime[] = dates([
   '1888-09-01',
   '1898-09-03',
   '1900-09-01',
@@ -147,10 +149,13 @@ export const SatBeforeLaborDayAdhoc = dates([
 ])
 
 /** The Saturday after Columbus Day. */
-export const SatAfterColumbusDayAdHoc = dates(['1917-10-13', '1945-10-13'])
+export const SatAfterColumbusDayAdHoc: DateTime[] = dates([
+  '1917-10-13',
+  '1945-10-13',
+])
 
 /** The Saturday before Christmas. */
-export const SatBeforeChristmasAdhoc = dates([
+export const SatBeforeChristmasAdhoc: DateTime[] = dates([
   '1887-12-24',
   '1898-12-24',
   '1904-12-24',
@@ -162,7 +167,7 @@ export const SatBeforeChristmasAdhoc = dates([
 ])
 
 /** The Saturday after Christmas. */
-export const SatAfterChristmasAdhoc = dates([
+export const SatAfterChristmasAdhoc: DateTime[] = dates([
   '1891-12-26',
   '1896-12-26',
   '1903-12-26',
@@ -173,24 +178,28 @@ export const SatAfterChristmasAdhoc = dates([
 ])
 
 /** Saturdays closed in 1944, before the summer shutdowns began. */
-export const SatClosings1944 = dates(['1944-08-19', '1944-08-26', '1944-09-02'])
+export const SatClosings1944: DateTime[] = dates([
+  '1944-08-19',
+  '1944-08-26',
+  '1944-09-02',
+])
 
 // From 1945 the exchange shut on Saturdays over the summer.
-export const SatClosings1945 = saturdays('1945-07-07', '1945-09-01')
+export const SatClosings1945: DateTime[] = saturdays('1945-07-07', '1945-09-01')
 
-export const SatClosings1946 = saturdays('1946-06-01', '1946-09-28')
+export const SatClosings1946: DateTime[] = saturdays('1946-06-01', '1946-09-28')
 
-export const SatClosings1947 = saturdays('1947-05-31', '1947-09-27')
+export const SatClosings1947: DateTime[] = saturdays('1947-05-31', '1947-09-27')
 
-export const SatClosings1948 = saturdays('1948-05-29', '1948-09-25')
+export const SatClosings1948: DateTime[] = saturdays('1948-05-29', '1948-09-25')
 
-export const SatClosings1949 = saturdays('1949-05-28', '1949-09-24')
+export const SatClosings1949: DateTime[] = saturdays('1949-05-28', '1949-09-24')
 
-export const SatClosings1950 = saturdays('1950-06-03', '1950-09-30')
+export const SatClosings1950: DateTime[] = saturdays('1950-06-03', '1950-09-30')
 
-export const SatClosings1951 = saturdays('1951-06-02', '1951-09-29')
+export const SatClosings1951: DateTime[] = saturdays('1951-06-02', '1951-09-29')
 
-export const SatClosings1952 = saturdays('1952-05-31', '1952-09-27')
+export const SatClosings1952: DateTime[] = saturdays('1952-05-31', '1952-09-27')
 
 /** Every Saturday the exchange was shut while it still traded on Saturdays. */
 export const NYSESaturdayClosings: DateTime[] = [

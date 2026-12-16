@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
 import { HolidayCalendar } from '../core/HolidayCalendar.js'
 import { ProtectedDict } from '../core/classRegistry.js'
@@ -84,7 +85,7 @@ export class HKEX extends MarketCalendar {
     hk.IDontKnow,
   ])
 
-  override adhocHolidays = hk.HKClosedDay
+  override adhocHolidays: DateTime[] = hk.HKClosedDay
 
   override specialTimes = {
     market_close: [

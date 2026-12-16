@@ -61,7 +61,7 @@ export class CMETradeDate extends MarketCalendar {
     us.Christmas,
   ])
 
-  override adhocHolidays = [...us.USNationalDaysofMourning]
+  override adhocHolidays: DateTime[] = [...us.USNationalDaysofMourning]
 }
 
 /**
@@ -116,7 +116,7 @@ export class CMEEquity extends MarketCalendar {
     cme.GoodFridayAfter2022NoJobsReport,
   ])
 
-  override adhocHolidays = [...us.USNationalDaysofMourning]
+  override adhocHolidays: DateTime[] = [...us.USNationalDaysofMourning]
 
   override specialTimes: Partial<
     Record<MarketTimeKey, { time: TimeOfDay; calendar?: HolidayCalendar }[]>
@@ -188,7 +188,7 @@ export class CMEAgriculture extends MarketCalendar {
    */
   private static readonly TRADED_THROUGH_MOURNING = ['2018-12-05', '2025-01-09']
 
-  override adhocHolidays = us.USNationalDaysofMourning.filter(
+  override adhocHolidays: DateTime[] = us.USNationalDaysofMourning.filter(
     (d) => !CMEAgriculture.TRADED_THROUGH_MOURNING.includes(d.toISODate()!),
   )
 
