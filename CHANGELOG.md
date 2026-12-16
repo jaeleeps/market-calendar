@@ -9,6 +9,14 @@
   closures and today's hours. It differs from BSE on Diwali, which NSE
   keeps open for its evening session.
 
+### Performance
+
+- `validDays()` works out each year's sessions once and keeps them. A repeat
+  call for a year takes about 0.03 ms rather than 4 ms; the first call for a
+  year is faster too. Output is unchanged. Adding or removing closures, or
+  replacing the weekmask or rules, is picked up; editing a rule in place is
+  not, as before for `HolidayCalendar`.
+
 ### Fixed
 
 - **2025-01-09, the national day of mourning for Jimmy Carter**, was an

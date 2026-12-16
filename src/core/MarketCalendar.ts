@@ -2,7 +2,6 @@ import { DateTime } from 'luxon'
 import { HolidayCalendar } from './HolidayCalendar'
 import { ProtectedDict } from './classRegistry'
 import { Weekday } from '../utils/constants'
-import { eachDay } from '../utils/days'
 import { MarketDaySchedule, MarketSchedule } from '../utils/types'
 import { Dated, latestValue, valueOn } from '../utils/dated'
 
@@ -135,6 +134,18 @@ export interface SpecialTime {
   calendar?: HolidayCalendar
   /** One-off dates the special time applies to. */
   adhocDates?: DateTime[]
+}
+
+/** The index of the first entry of a sorted list that is not below `value`. */
+function lowerBound(sorted: string[], value: string): number {
+  let lo = 0
+  let hi = sorted.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (sorted[mid] < value) lo = mid + 1
+    else hi = mid
+  }
+  return lo
 }
 
 /** A date expressed either as an ISO string or a Luxon DateTime. */
@@ -365,15 +376,101 @@ export abstract class MarketCalendar {
    * @returns Session dates at midnight in the exchange timezone
    */
   validDays(start: DateLike, end: DateLike): DateTime[] {
-    const from = this.sessionDate(start)
-    const to = this.sessionDate(end)
-    const closed = this.holidayDates(from, to)
+    const from = this.sessionDate(start).toISODate()!
+    const to = this.sessionDate(end).toISODate()!
+    if (from > to) return []
 
-    return eachDay(from, to).filter((day) => {
-      const iso = day.toISODate()!
+    const days: DateTime[] = []
+    for (
+      let year = Number(from.slice(0, 4));
+      year <= Number(to.slice(0, 4));
+      year++
+    ) {
+      const sessions = this.sessionsIn(year)
+      for (
+        let i = lowerBound(sessions.iso, from);
+        i < sessions.iso.length;
+        i++
+      ) {
+        if (sessions.iso[i] > to) break
+        days.push(sessions.days[i])
+      }
+    }
+    return days
+  }
+
+  /**
+   * The sessions of one calendar year, worked out once and kept.
+   *
+   * Building a DateTime in the exchange's timezone is the costly step, so the
+   * calendar dates are walked arithmetically and only the trading days become
+   * DateTimes. The cache is dropped if the weekmask, the holiday rules or the
+   * adhoc closures are replaced, or closures are added to or removed from the
+   * list; like `HolidayCalendar`, it assumes rules are not edited in place.
+   */
+  private sessionsIn(year: number): { iso: string[]; days: DateTime[] } {
+    const holidays = this.adhocHolidays
+    if (
+      this.sessionCacheKey?.weekmask !== this.weekmask ||
+      this.sessionCacheKey.rules !== this.regularHolidays ||
+      this.sessionCacheKey.adhoc !== holidays ||
+      this.sessionCacheKey.adhocCount !== holidays.length
+    ) {
+      this.sessionCache.clear()
+      this.sessionCacheKey = {
+        weekmask: this.weekmask,
+        rules: this.regularHolidays,
+        adhoc: holidays,
+        adhocCount: holidays.length,
+      }
+    }
+
+    const cached = this.sessionCache.get(year)
+    if (cached) return cached
+
+    const closed = this.holidayDates(
+      DateTime.fromObject({ year, month: 1, day: 1 }, { zone: this.tz }),
+      DateTime.fromObject({ year, month: 12, day: 31 }, { zone: this.tz }),
+    )
+    const sessions = { iso: [] as string[], days: [] as DateTime[] }
+    for (
+      let day = new Date(Date.UTC(year, 0, 1));
+      day.getUTCFullYear() === year;
+      day.setUTCDate(day.getUTCDate() + 1)
+    ) {
+      const iso = day.toISOString().slice(0, 10)
+      // Luxon numbers weekdays 1 (Monday) to 7 (Sunday); Date uses 0 for Sunday.
+      const weekday = day.getUTCDay() || 7
       const trading = valueOn(this.weekmask, iso) ?? []
-      return trading.includes(day.weekday) && !closed.has(iso)
-    })
+      if (!trading.includes(weekday) || closed.has(iso)) continue
+
+      sessions.iso.push(iso)
+      sessions.days.push(
+        DateTime.fromObject(
+          {
+            year,
+            month: day.getUTCMonth() + 1,
+            day: day.getUTCDate(),
+          },
+          { zone: this.tz },
+        ),
+      )
+    }
+
+    this.sessionCache.set(year, sessions)
+    return sessions
+  }
+
+  /** Sessions by year, and what they were worked out from. */
+  private readonly sessionCache = new Map<
+    number,
+    { iso: string[]; days: DateTime[] }
+  >()
+  private sessionCacheKey?: {
+    weekmask: Dated<Weekday[]>[]
+    rules: HolidayCalendar
+    adhoc: DateTime[]
+    adhocCount: number
   }
 
   /**
