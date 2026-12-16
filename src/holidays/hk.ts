@@ -390,6 +390,44 @@ export const BoxingDay = new Holiday({
   observance: sundayToMonday,
 })
 
+/**
+ * The eves of Christmas, the New Year and the Lunar New Year, which have no
+ * afternoon session when they fall on a weekday. Before the March 2011 hours
+ * change the morning session ran later, and these are not modelled.
+ */
+const WEEKDAYS = [
+  Weekday.MONDAY,
+  Weekday.TUESDAY,
+  Weekday.WEDNESDAY,
+  Weekday.THURSDAY,
+  Weekday.FRIDAY,
+]
+
+export const ChristmasEve = new Holiday({
+  name: 'Christmas Eve',
+  month: 12,
+  day: 24,
+  daysOfWeek: WEEKDAYS,
+  startDate: DateTime.utc(2011, 3, 7),
+})
+
+export const NewYearsEve = new Holiday({
+  name: "New Year's Eve",
+  month: 12,
+  day: 31,
+  daysOfWeek: WEEKDAYS,
+  startDate: DateTime.utc(2011, 3, 7),
+})
+
+export const LunarNewYearsEve = new Holiday({
+  name: "Lunar New Year's Eve",
+  month: 1,
+  day: 21,
+  daysOfWeek: WEEKDAYS,
+  startDate: DateTime.utc(2013, 1, 1),
+  observance: shiftedHoliday({ mapping: sf_mapping, delta: -1 }),
+})
+
 export const QueenBirthday = new Holiday({
   name: "Queen's Birthday",
   month: 6,

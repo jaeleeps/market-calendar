@@ -2491,6 +2491,18 @@ test.group('HKEX calendar', () => {
     assert.include(holidays(2021), '2021-10-13')
   })
 
+  test('closes at noon on the eves of the New Year', ({ assert }) => {
+    const year = hkex.schedule('2024-01-01', '2024-12-31')
+    assert.deepEqual(
+      hkex.earlyCloses(year).map((d) => d.date.toISODate()),
+      ['2024-02-09', '2024-12-24', '2024-12-31'],
+    )
+    const [eve] = hkex.schedule('2024-12-24', '2024-12-24')
+    assert.equal(eve.market_close.toFormat('HH:mm'), '12:00')
+    // No afternoon session: the break collapses onto the close.
+    assert.equal(eve.break_end.toFormat('HH:mm'), '12:00')
+  })
+
   test('adds a day when Ching Ming meets Easter Monday', ({ assert }) => {
     assert.deepEqual(
       hkex.validDays('2021-04-01', '2021-04-07').map((d) => d.toISODate()),

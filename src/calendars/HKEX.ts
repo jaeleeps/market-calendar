@@ -12,6 +12,9 @@ import { EasterMonday } from '../holidays/uk'
  * Breaks for lunch between noon and one. Most of its holidays follow the
  * lunar calendar, and the Spring and Mid-Autumn festivals are each stated
  * three times over: the rules changed in 1983 and again in 2010.
+ *
+ * The eves of Christmas, the New Year and the Lunar New Year are half-days,
+ * closing at noon with no afternoon session.
  */
 export class HKEX extends MarketCalendar {
   static override aliases = ['HKEX', 'XHKG']
@@ -61,4 +64,17 @@ export class HKEX extends MarketCalendar {
   ])
 
   override adhocHolidays = hk.HKClosedDay
+
+  override specialTimes = {
+    market_close: [
+      {
+        time: [12, 0] as TimeOfDay,
+        calendar: new HolidayCalendar([
+          hk.ChristmasEve,
+          hk.NewYearsEve,
+          hk.LunarNewYearsEve,
+        ]),
+      },
+    ],
+  }
 }
