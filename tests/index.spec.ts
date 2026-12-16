@@ -2458,6 +2458,7 @@ test.group('HKEX calendar', () => {
       '2024-05-15', //                             Buddha's birthday
       '2024-06-10', //                             Dragon Boat
       '2024-07-01', //                             HKSAR establishment
+      '2024-09-06', //                             Typhoon Yagi
       '2024-09-18', //                             day after Mid-Autumn
       '2024-10-01', //                             National Day
       '2024-10-11', //                             Chung Yeung
@@ -2486,6 +2487,19 @@ test.group('HKEX calendar', () => {
   test('closes for the listed one-off days', ({ assert }) => {
     // Hong Kong shuts for typhoons, which no rule describes.
     assert.include(holidays(2023), '2023-09-08')
+    assert.include(holidays(2020), '2020-10-13')
+    assert.include(holidays(2021), '2021-10-13')
+  })
+
+  test('adds a day when Ching Ming meets Easter Monday', ({ assert }) => {
+    assert.deepEqual(
+      hkex.validDays('2021-04-01', '2021-04-07').map((d) => d.toISODate()),
+      ['2021-04-01', '2021-04-07'],
+    )
+    assert.deepEqual(
+      hkex.validDays('2026-04-02', '2026-04-08').map((d) => d.toISODate()),
+      ['2026-04-02', '2026-04-08'],
+    )
   })
 })
 

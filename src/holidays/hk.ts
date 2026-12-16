@@ -154,9 +154,16 @@ export const HKClosedDay: DateTime[] = [
   '2016-08-02',
   '2016-10-21',
   '2017-08-23',
+  '2020-10-13', // Typhoon Nangka
+  // Ching Ming's substitute (Apr 5) fell on Easter Monday, which moved to Apr 6
+  '2021-04-06',
+  '2021-10-13', // Typhoon Kompasu
   '2023-07-17',
   '2023-09-01',
   '2023-09-08',
+  '2024-09-06', // Typhoon Yagi
+  // Ching Ming's substitute (Apr 6) fell on Easter Monday, adding Apr 7
+  '2026-04-07',
 ].map((d) => DateTime.fromISO(d, { zone: 'utc' }))
 
 export const SpringFestivalDayBefore1983 = new Holiday({
