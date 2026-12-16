@@ -1595,6 +1595,20 @@ test.group('CBOE and IEX calendars', () => {
     assert.equal(day.post.toFormat('HH:mm'), '17:00') // and closes post at 20:00
   })
 
+  test('gives IEX the NYSE half-days and closures', ({ assert }) => {
+    assert.equal(hours('IEX', '2024-07-03'), '09:30-13:00')
+    assert.equal(hours('IEX', '2024-12-24'), '09:30-13:00')
+    assert.equal(hours('IEX', '2018-12-05'), 'closed') // George H.W. Bush
+    const iex = getCalendar('IEX')
+    const year = iex.schedule('2024-01-01', '2024-12-31')
+    assert.deepEqual(
+      iex.earlyCloses(year).map((d) => d.date.toISODate()),
+      ['2024-07-03', '2024-11-29', '2024-12-24'],
+    )
+    // NYSE's late opens are its own; IEX has never opened late.
+    assert.lengthOf(iex.lateOpens(iex.schedule('2013-08-26', '2025-12-31')), 0)
+  })
+
   test('has no IEX session before the exchange opened', ({ assert }) => {
     const iex = getCalendar('IEX')
     assert.lengthOf(iex.validDays('2010-01-01', '2010-12-31'), 0)
