@@ -108,6 +108,7 @@ export class CMEEquity extends MarketCalendar {
     ...CLOSED_ALL_DAY,
     cme.GoodFridayBefore2021NotEarlyClose,
     cme.GoodFriday2022,
+    cme.GoodFridayAfter2022NoJobsReport,
   ])
 
   override adhocHolidays = [...us.USNationalDaysofMourning]
@@ -120,7 +121,7 @@ export class CMEEquity extends MarketCalendar {
         time: [8, 15],
         calendar: new HolidayCalendar([
           ...cme.GoodFridayEarlyCloseYears,
-          cme.GoodFridayAfter2022,
+          cme.GoodFridayAfter2022JobsReport,
         ]),
       },
       {

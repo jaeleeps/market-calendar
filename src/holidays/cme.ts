@@ -36,12 +36,36 @@ const goodFridayIn = (year: number): Holiday =>
 /** The years CME traded a shortened session on Good Friday rather than closing. */
 export const CME_EQUITY_GOOD_FRIDAY_EARLY_CLOSE_YEARS = [2010, 2012, 2015, 2021]
 
-/** Good Friday from 2023, when the shortened session became the rule. */
-export const GoodFridayAfter2022 = new Holiday({
-  name: 'Good Friday from 2023',
+/**
+ * Whether the US jobs report comes out on this Good Friday. From 2023 those
+ * are the only Good Fridays CME trades a shortened session on; it closes for
+ * the rest. The report is released on the first Friday of the month, so these
+ * are the Good Fridays in the first seven days of April.
+ */
+const hasJobsReport = (goodFriday: DateTime): boolean =>
+  goodFriday.month === 4 && goodFriday.day <= 7
+
+/** Good Friday from 2023 when the jobs report falls on it: a short session. */
+export const GoodFridayAfter2022JobsReport = new Holiday({
+  name: 'Good Friday from 2023, with a jobs report',
   month: 1,
   day: 1,
-  observance: goodFridayObservance,
+  observance: (dt) => {
+    const goodFriday = goodFridayObservance(dt)
+    return hasJobsReport(goodFriday) ? goodFriday : null
+  },
+  startDate: DateTime.utc(2023, 1, 1),
+})
+
+/** Good Friday from 2023 when no jobs report falls on it: a full closure. */
+export const GoodFridayAfter2022NoJobsReport = new Holiday({
+  name: 'Good Friday from 2023, without a jobs report',
+  month: 1,
+  day: 1,
+  observance: (dt) => {
+    const goodFriday = goodFridayObservance(dt)
+    return hasJobsReport(goodFriday) ? null : goodFriday
+  },
   startDate: DateTime.utc(2023, 1, 1),
 })
 

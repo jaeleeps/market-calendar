@@ -1557,9 +1557,12 @@ test.group('CME calendars', () => {
       row(equity, '2021-04-02'),
       'Thu 01 17:00 to 08:15 break=08:15-08:15',
     )
+    // From 2023 a short session only when the jobs report falls on it.
+    assert.equal(row(equity, '2024-03-29'), 'closed')
+    assert.equal(row(equity, '2025-04-18'), 'closed')
     assert.equal(
-      row(equity, '2024-03-29'),
-      'Thu 28 17:00 to 08:15 break=08:15-08:15',
+      row(equity, '2026-04-03'),
+      'Thu 02 17:00 to 08:15 break=08:15-08:15',
     )
   })
 
@@ -2187,14 +2190,30 @@ test.group('CME Globex products', () => {
   })
 
   test('differs on Good Friday by product', ({ assert }) => {
-    assert.equal(day('CME Globex Equity', '2024-03-29'), 'Thu 28 17:00-08:15')
+    // 2026's Good Friday carries the jobs report, so the financial products
+    // trade a short session.
+    assert.equal(day('CME Globex Equity', '2026-04-03'), 'Thu 02 17:00-08:15')
     assert.equal(
-      day('CME Globex Fixed Income', '2024-03-29'),
-      'Thu 28 17:00-10:15',
+      day('CME Globex Fixed Income', '2026-04-03'),
+      'Thu 02 17:00-10:15',
     )
+    assert.equal(day('CMEGlobex_FX', '2026-04-03'), 'Thu 02 17:00-10:15')
+    assert.equal(day('CME Globex Crypto', '2026-04-03'), 'Thu 02 17:00-10:15')
     // Energy and the agricultural products shut outright.
-    assert.equal(day('CMEGlobex_Energy', '2024-03-29'), 'closed')
-    assert.equal(day('CMEGlobex_Grains', '2024-03-29'), 'closed')
+    assert.equal(day('CMEGlobex_Energy', '2026-04-03'), 'closed')
+    assert.equal(day('CMEGlobex_Grains', '2026-04-03'), 'closed')
+  })
+
+  test('closes for a Good Friday without a jobs report', ({ assert }) => {
+    for (const name of [
+      'CME Globex Equity',
+      'CME Globex Fixed Income',
+      'CMEGlobex_FX',
+      'CME Globex Crypto',
+    ]) {
+      assert.equal(day(name, '2024-03-29'), 'closed', name)
+      assert.equal(day(name, '2025-04-18'), 'closed', name)
+    }
   })
 
   test('closes early on the Friday after Thanksgiving', ({ assert }) => {

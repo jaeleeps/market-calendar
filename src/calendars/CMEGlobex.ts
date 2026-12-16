@@ -55,6 +55,7 @@ export class CMEGlobexEquities extends MarketCalendar {
     gx.USNewYearsDay,
     cme.GoodFridayBefore2021NotEarlyClose,
     cme.GoodFriday2022,
+    cme.GoodFridayAfter2022NoJobsReport,
     us.Christmas,
   ])
 
@@ -98,7 +99,7 @@ export class CMEGlobexEquities extends MarketCalendar {
           cme.GoodFriday2012,
           cme.GoodFriday2015,
           cme.GoodFriday2021,
-          cme.GoodFridayAfter2022,
+          cme.GoodFridayAfter2022JobsReport,
         ],
       ),
     ],
@@ -121,6 +122,7 @@ export class CMEGlobexFixedIncome extends MarketCalendar {
     gx.USNewYearsDay,
     cme.GoodFridayBefore2021NotEarlyClose,
     cme.GoodFriday2022,
+    cme.GoodFridayAfter2022NoJobsReport,
     us.Christmas,
   ])
 
@@ -165,7 +167,7 @@ export class CMEGlobexFixedIncome extends MarketCalendar {
           cme.GoodFriday2012,
           cme.GoodFriday2015,
           cme.GoodFriday2021,
-          cme.GoodFridayAfter2022,
+          cme.GoodFridayAfter2022JobsReport,
         ],
       ),
       // Two half-days either side of Independence Day, and one year end.
@@ -196,12 +198,16 @@ export class CMEGlobexFX extends MarketCalendar {
     gx.USNewYearsDay,
     cme.GoodFridayBefore2021,
     cme.GoodFriday2022,
+    cme.GoodFridayAfter2022NoJobsReport,
     us.Christmas,
   ])
 
   override specialTimes: Closes = {
     market_close: [
-      closesAt([10, 15], [cme.GoodFriday2021, cme.GoodFridayAfter2022]),
+      closesAt(
+        [10, 15],
+        [cme.GoodFriday2021, cme.GoodFridayAfter2022JobsReport],
+      ),
       closesAt(
         [12, 0],
         [
@@ -339,6 +345,7 @@ export class CMEGlobexCrypto extends MarketCalendar {
   override regularHolidays = new HolidayCalendar([
     cme.GoodFridayBefore2021,
     cme.GoodFriday2022,
+    cme.GoodFridayAfter2022NoJobsReport,
     gx.ChristmasCME,
     gx.USNewYearsDay,
   ])
@@ -346,7 +353,7 @@ export class CMEGlobexCrypto extends MarketCalendar {
   override specialTimes: Closes = {
     market_close: [
       closesAt([8, 15], [cme.GoodFriday2021]),
-      closesAt([10, 15], [cme.GoodFridayAfter2022]),
+      closesAt([10, 15], [cme.GoodFridayAfter2022JobsReport]),
       closesAt(
         [12, 0],
         [
