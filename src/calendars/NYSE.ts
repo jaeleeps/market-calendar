@@ -4,12 +4,12 @@ import {
   MarketTimeKey,
   SpecialTime,
   TimeOfDay,
-} from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Weekday } from '../utils/constants'
-import { Dated } from '../utils/dated'
-import * as us from '../holidays/us'
+} from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Weekday } from '../utils/constants.js'
+import { Dated } from '../utils/dated.js'
+import * as us from '../holidays/us.js'
 import {
   ChristmasEvePost1999Early1pmClose,
   FridayAfterIndependenceDayNYSEpre2013,
@@ -17,7 +17,7 @@ import {
   NYSEEarlyClose1pmDates,
   NYSELateOpens,
   NYSESaturdayClosings,
-} from '../holidays/nyse'
+} from '../holidays/nyse.js'
 
 /**
  * New York Stock Exchange.

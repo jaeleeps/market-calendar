@@ -1,8 +1,12 @@
 import { DateTime } from 'luxon'
-import { MarketCalendar, SpecialTime, TimeOfDay } from '../core/MarketCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { NSEClosedDay } from '../holidays/nse'
+import {
+  MarketCalendar,
+  SpecialTime,
+  TimeOfDay,
+} from '../core/MarketCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { NSEClosedDay } from '../holidays/nse.js'
 
 /**
  * The evening Muhurat sessions NSE holds on Diwali, opening at times

@@ -1,8 +1,8 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
-import { easterOffset } from '../utils/rules'
-import { GoodFriday } from './us'
-import { Weekday } from '../utils/constants'
+import { Holiday } from '../core/Holiday.js'
+import { easterOffset } from '../utils/rules.js'
+import { GoodFriday } from './us.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * Brazilian holidays, as the B3 exchange observes them.

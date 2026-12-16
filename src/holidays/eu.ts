@@ -1,6 +1,6 @@
-import { Holiday } from '../core/Holiday'
-import { easterOffset, previousFriday } from '../utils/rules'
-import { Weekday } from '../utils/constants'
+import { Holiday } from '../core/Holiday.js'
+import { easterOffset, previousFriday } from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * Holidays of the continental European exchanges.

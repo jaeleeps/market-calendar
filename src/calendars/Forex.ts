@@ -1,7 +1,7 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { Weekday } from '../utils/constants'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * The foreign exchange market.

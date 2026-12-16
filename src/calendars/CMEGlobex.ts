@@ -4,13 +4,13 @@ import {
   MarketTimeKey,
   SpecialTime,
   TimeOfDay,
-} from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import * as us from '../holidays/us'
-import * as cme from '../holidays/cme'
-import * as gx from '../holidays/cmeGlobex'
+} from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import * as us from '../holidays/us.js'
+import * as cme from '../holidays/cme.js'
+import * as gx from '../holidays/cmeGlobex.js'
 
 /**
  * Days of mourning the Globex calendars close for. Upstream applies none to

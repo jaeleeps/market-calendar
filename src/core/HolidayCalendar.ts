@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import { Holiday } from './Holiday'
+import { Holiday } from './Holiday.js'
 
 /**
  * Represents a collection of holidays and provides utility methods to check dates.

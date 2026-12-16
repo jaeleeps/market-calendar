@@ -1,8 +1,8 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
-import { weekendToMonday } from '../utils/rules'
-import { Weekday } from '../utils/constants'
-import { dbf_mapping, maf_mapping, sf_mapping, tsd_mapping } from './cn'
+import { Holiday } from '../core/Holiday.js'
+import { weekendToMonday } from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
+import { dbf_mapping, maf_mapping, sf_mapping, tsd_mapping } from './cn.js'
 
 /**
  * The Shanghai exchange's forward-looking holiday guesses.

@@ -1,8 +1,8 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import * as uk from '../holidays/uk'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import * as uk from '../holidays/uk.js'
 
 /**
  * London Stock Exchange.

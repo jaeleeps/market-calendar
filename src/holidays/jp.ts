@@ -1,8 +1,8 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
-import { sundayToMonday, weekdayOffset } from '../utils/rules'
-import { Weekday } from '../utils/constants'
-import { autumnalEquinox, vernalEquinox } from './jpxEquinox'
+import { Holiday } from '../core/Holiday.js'
+import { sundayToMonday, weekdayOffset } from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
+import { autumnalEquinox, vernalEquinox } from './jpxEquinox.js'
 
 /**
  * Japanese public holidays, as the Tokyo exchange observes them.

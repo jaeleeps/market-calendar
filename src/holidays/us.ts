@@ -1,13 +1,13 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
+import { Holiday } from '../core/Holiday.js'
 import {
   sundayToMonday,
   nearestWorkday,
   weekdayOffset,
   plusOneDay,
   goodFridayObservance,
-} from '../utils/rules'
-import { Weekday } from '../utils/constants'
+} from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 const { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY } = Weekday
 

@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import { Weekday } from './constants'
+import { Weekday } from './constants.js'
 
 /**
  * Move Sunday holidays to Monday

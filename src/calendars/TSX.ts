@@ -1,10 +1,14 @@
-import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar'
-import { HolidayCalendar } from '../core/HolidayCalendar'
-import { ProtectedDict } from '../core/classRegistry'
-import { Dated } from '../utils/dated'
-import { GoodFriday } from '../holidays/us'
-import { BoxingDay, WeekendBoxingDay, WeekendChristmas } from '../holidays/uk'
-import * as ca from '../holidays/ca'
+import { MarketCalendar, TimeOfDay } from '../core/MarketCalendar.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
+import { ProtectedDict } from '../core/classRegistry.js'
+import { Dated } from '../utils/dated.js'
+import { GoodFriday } from '../holidays/us.js'
+import {
+  BoxingDay,
+  WeekendBoxingDay,
+  WeekendChristmas,
+} from '../holidays/uk.js'
+import * as ca from '../holidays/ca.js'
 
 /**
  * Toronto Stock Exchange.

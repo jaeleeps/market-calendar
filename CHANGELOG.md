@@ -9,6 +9,14 @@
   closures and today's hours. It differs from BSE on Diwali, which NSE
   keeps open for its evening session.
 
+### Packaging
+
+- An **ES module build** alongside the CommonJS one, with
+  `sideEffects: false`, so bundlers drop the calendars an app does not use.
+  An app that imports only `NYSE` bundles about 26 KB of this package rather
+  than 199 KB; `getCalendar` still brings in every calendar. The supported
+  import paths are unchanged.
+
 ### Performance
 
 - `validDays()` works out each year's sessions once and keeps them. A repeat
@@ -59,8 +67,7 @@
   typhoon closures and the extra Easter days of 2021 and 2026.
 - **ASX** no longer moves a weekend eve's early close to the Friday from
   2022, and adds closures in 1999, 2010 and 2011.
-- **SSE** has the published 2027 arrangement; the guessed rules now begin in
-  2028.
+- **SSE** has the published 2027 arrangement; the guessed rules now begin in 2028.
 - **BSE and NSE** add four closures, including the 2024 Ram Mandir ceremony
   and the Maharashtra elections, and drop one that was a session.
 - **B3** closes for the 2014 World Cup opener.

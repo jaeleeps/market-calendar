@@ -1,4 +1,4 @@
-import { TradingSessionLabel } from './types'
+import { TradingSessionLabel } from './types.js'
 
 /**
  * Default mapping of session labels to simplified strings.

@@ -1,12 +1,12 @@
 import { DateTime } from 'luxon'
-import { Holiday } from '../core/Holiday'
+import { Holiday } from '../core/Holiday.js'
 import {
   nextMondayOrTuesday,
   previousFriday,
   weekdayOffset,
   weekendToMonday,
-} from '../utils/rules'
-import { Weekday } from '../utils/constants'
+} from '../utils/rules.js'
+import { Weekday } from '../utils/constants.js'
 
 /**
  * Australian holidays, as the Sydney exchange observes them.

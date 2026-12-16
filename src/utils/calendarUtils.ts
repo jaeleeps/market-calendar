@@ -1,5 +1,5 @@
 import { DateTime, Duration } from 'luxon'
-import { Weekday } from './constants'
+import { Weekday } from './constants.js'
 import {
   DateRangeSession,
   Frequency,
@@ -11,7 +11,7 @@ import {
   CalendarPeriod,
   TimestampLike,
   TradingSessionLabel,
-} from './types'
+} from './types.js'
 import {
   DisappearingSessionWarning,
   DroppedMarketTimesWarning,
@@ -19,10 +19,10 @@ import {
   MissingSessionWarning,
   OverlappingSessionWarning,
   emitCalendarWarning,
-} from './warnings'
-import { DEFAULT_LABEL_MAP } from './sessionUtils'
-import { Holiday } from '../core/Holiday'
-import { HolidayCalendar } from '../core/HolidayCalendar'
+} from './warnings.js'
+import { DEFAULT_LABEL_MAP } from './sessionUtils.js'
+import { Holiday } from '../core/Holiday.js'
+import { HolidayCalendar } from '../core/HolidayCalendar.js'
 
 /**
  * Returns a mapping of timestamps to trading session labels based on schedule.
