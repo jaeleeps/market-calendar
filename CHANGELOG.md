@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
+
+Data corrected against upstream `pandas_market_calendars` as of December 2026,
+including the 2025-01-09 day of mourning; NSE as a calendar of its own; an ES
+module build that bundlers can tree-shake; a faster `validDays()`; and Luxon
+as a peer dependency. **Yarn 1 and pnpm users without `auto-install-peers`
+need `luxon` in their own dependencies; see Changed.**
 
 ### Changed
 
