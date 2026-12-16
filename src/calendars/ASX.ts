@@ -43,7 +43,12 @@ export class ASX extends MarketCalendar {
     market_close: [
       {
         time: [14, 10] as TimeOfDay,
-        calendar: new HolidayCalendar([oz.OZChristmasEve, oz.OZNewYearsEve]),
+        calendar: new HolidayCalendar([
+          oz.OZChristmasEveBefore2022,
+          oz.OZChristmasEveFrom2022,
+          oz.OZNewYearsEveBefore2022,
+          oz.OZNewYearsEveFrom2022,
+        ]),
       },
     ],
   }

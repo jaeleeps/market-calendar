@@ -2045,6 +2045,16 @@ test.group('European, Australian and 24-hour calendars', () => {
     assert.equal(session('ASX', '2024-12-31'), 'Tue 31 10:00-14:10')
   })
 
+  test('ASX stopped moving a weekend eve to the Friday in 2022', ({
+    assert,
+  }) => {
+    // Christmas Eve 2021 fell on a Friday anyway; 2016 was a Saturday.
+    assert.equal(session('ASX', '2016-12-23'), 'Fri 23 10:00-14:10')
+    // 2022's eves fell on Saturdays and the Fridays traded a full day.
+    assert.equal(session('ASX', '2022-12-23'), 'Fri 23 10:00-16:10')
+    assert.equal(session('ASX', '2022-12-30'), 'Fri 30 10:00-16:10')
+  })
+
   test('SIX observes the Swiss holidays', ({ assert }) => {
     assert.deepEqual(holidays('SIX', 2024), [
       '2024-01-01',
